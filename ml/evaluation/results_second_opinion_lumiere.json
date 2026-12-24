@@ -1,0 +1,695 @@
+{
+ "what": "How the app behaves with its second opinion: early stops, and what the mean of both outlines would score.",
+ "groups": {
+  "before surgery": {
+   "scans": 20,
+   "second_look": 2,
+   "stops": 2,
+   "unusual": 0,
+   "whole": {
+    "main": 0.7648,
+    "app": 0.779
+   },
+   "enhancing": {
+    "main": 0.7995,
+    "app": 0.8096
+   },
+   "seconds_median": 18.35
+  },
+  "after surgery": {
+   "scans": 16,
+   "second_look": 8,
+   "stops": 7,
+   "unusual": 1,
+   "whole": {
+    "main": 0.5698,
+    "app": 0.6141
+   },
+   "enhancing": {
+    "main": 0.4167,
+    "app": 0.4365
+   },
+   "seconds_median": 18.25
+  }
+ },
+ "rows": [
+  {
+   "id": "Patient-081 week-000-1",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.917,
+   "unusual": false,
+   "seconds": 26.7,
+   "main": [
+    0.7624,
+    0.7919
+   ],
+   "second_look": false,
+   "app": [
+    0.7624,
+    0.7919
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-041 week-000",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.956,
+   "unusual": false,
+   "seconds": 16.2,
+   "main": [
+    0.831,
+    0.8995
+   ],
+   "second_look": false,
+   "app": [
+    0.831,
+    0.8995
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-052 week-000",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.891,
+   "unusual": false,
+   "seconds": 16.1,
+   "main": [
+    0.8301,
+    0.8101
+   ],
+   "second_look": false,
+   "app": [
+    0.8301,
+    0.8101
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-030 week-000",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.844,
+   "unusual": false,
+   "seconds": 24.6,
+   "main": [
+    0.7123,
+    0.8711
+   ],
+   "second_look": false,
+   "app": [
+    0.7123,
+    0.8711
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-006 week-000",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.958,
+   "unusual": false,
+   "seconds": 19.6,
+   "main": [
+    0.8761,
+    0.8306
+   ],
+   "second_look": false,
+   "app": [
+    0.8761,
+    0.8306
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-018 week-000",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.864,
+   "unusual": false,
+   "seconds": 18.4,
+   "main": [
+    0.8125,
+    0.8409
+   ],
+   "second_look": false,
+   "app": [
+    0.8125,
+    0.8409
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-004 week-000-1",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.931,
+   "unusual": false,
+   "seconds": 18.4,
+   "main": [
+    0.8248,
+    0.8453
+   ],
+   "second_look": false,
+   "app": [
+    0.8248,
+    0.8453
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-088 week-000-1",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.929,
+   "unusual": false,
+   "seconds": 17.9,
+   "main": [
+    0.8866,
+    0.8955
+   ],
+   "second_look": false,
+   "app": [
+    0.8866,
+    0.8955
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-012 week-000-1",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.923,
+   "unusual": false,
+   "seconds": 17.3,
+   "main": [
+    0.6051,
+    0.8107
+   ],
+   "second_look": false,
+   "app": [
+    0.6051,
+    0.8107
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-066 week-000",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.95,
+   "unusual": false,
+   "seconds": 18.3,
+   "main": [
+    0.9204,
+    0.8889
+   ],
+   "second_look": false,
+   "app": [
+    0.9204,
+    0.8889
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-090 week-000-1",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.613,
+   "unusual": false,
+   "seconds": 12.9,
+   "main": [
+    0.5024,
+    0.8024
+   ],
+   "second_look": true,
+   "agreement_again": 0.615,
+   "app": [
+    0.5731,
+    0.9007
+   ],
+   "stops": true
+  },
+  {
+   "id": "Patient-087 week-000-1",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.894,
+   "unusual": false,
+   "seconds": 18.7,
+   "main": [
+    0.7246,
+    0.9028
+   ],
+   "second_look": false,
+   "app": [
+    0.7246,
+    0.9028
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-028 week-000-1",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.952,
+   "unusual": false,
+   "seconds": 18.5,
+   "main": [
+    0.9154,
+    0.7251
+   ],
+   "second_look": false,
+   "app": [
+    0.9154,
+    0.7251
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-022 week-000",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.931,
+   "unusual": false,
+   "seconds": 26.2,
+   "main": [
+    0.792,
+    0.8836
+   ],
+   "second_look": false,
+   "app": [
+    0.792,
+    0.8836
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-089 week-000-1",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.932,
+   "unusual": false,
+   "seconds": 25.6,
+   "main": [
+    0.8872,
+    0.8602
+   ],
+   "second_look": false,
+   "app": [
+    0.8872,
+    0.8602
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-021 week-000-1",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.89,
+   "unusual": false,
+   "seconds": 18.6,
+   "main": [
+    0.8226,
+    0.7016
+   ],
+   "second_look": false,
+   "app": [
+    0.8226,
+    0.7016
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-027 week-000-1",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.931,
+   "unusual": false,
+   "seconds": 11.9,
+   "main": [
+    0.5972,
+    0.633
+   ],
+   "second_look": false,
+   "app": [
+    0.5972,
+    0.633
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-007 week-000",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.937,
+   "unusual": false,
+   "seconds": 17.3,
+   "main": [
+    0.7374,
+    0.3387
+   ],
+   "second_look": false,
+   "app": [
+    0.7374,
+    0.3387
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-005 week-000-1",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.945,
+   "unusual": false,
+   "seconds": 17.5,
+   "main": [
+    0.8001,
+    0.8549
+   ],
+   "second_look": false,
+   "app": [
+    0.8001,
+    0.8549
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-036 week-000",
+   "group": "before surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.676,
+   "unusual": false,
+   "seconds": 11.8,
+   "main": [
+    0.4565,
+    0.8036
+   ],
+   "second_look": true,
+   "agreement_again": 0.683,
+   "app": [
+    0.6691,
+    0.9076
+   ],
+   "stops": true
+  },
+  {
+   "id": "Patient-074 week-026",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.189,
+   "unusual": false,
+   "seconds": 12.9,
+   "main": [
+    0.7131,
+    0.0
+   ],
+   "second_look": true,
+   "agreement_again": 0.174,
+   "app": [
+    0.3137,
+    0.0
+   ],
+   "stops": true
+  },
+  {
+   "id": "Patient-074 week-039",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.582,
+   "unusual": true,
+   "seconds": 11.7,
+   "main": [
+    0.7319,
+    0.8215
+   ],
+   "second_look": true,
+   "agreement_again": 0.632,
+   "app": [
+    0.5719,
+    0.8901
+   ],
+   "stops": true
+  },
+  {
+   "id": "Patient-059 week-014",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.928,
+   "unusual": false,
+   "seconds": 18.5,
+   "main": [
+    0.9141,
+    0.7607
+   ],
+   "second_look": false,
+   "app": [
+    0.9141,
+    0.7607
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-059 week-024",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.946,
+   "unusual": false,
+   "seconds": 26.1,
+   "main": [
+    0.9237,
+    0.8874
+   ],
+   "second_look": false,
+   "app": [
+    0.9237,
+    0.8874
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-061 week-022",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.881,
+   "unusual": false,
+   "seconds": 18.1,
+   "main": [
+    0.7438,
+    0.5248
+   ],
+   "second_look": false,
+   "app": [
+    0.7438,
+    0.5248
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-061 week-027",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.757,
+   "unusual": false,
+   "seconds": 18.8,
+   "main": [
+    0.8618,
+    0.6227
+   ],
+   "second_look": true,
+   "agreement_again": 0.755,
+   "app": [
+    0.8599,
+    0.8317
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-049 week-019",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.936,
+   "unusual": false,
+   "seconds": 17.4,
+   "main": [
+    0.8754,
+    0.8477
+   ],
+   "second_look": false,
+   "app": [
+    0.8754,
+    0.8477
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-049 week-029",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.909,
+   "unusual": false,
+   "seconds": 19.8,
+   "main": [
+    0.8436,
+    0.8096
+   ],
+   "second_look": false,
+   "app": [
+    0.8436,
+    0.8096
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-077 week-014",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.762,
+   "unusual": false,
+   "seconds": 18.2,
+   "main": [
+    0.3281,
+    0.0
+   ],
+   "second_look": false,
+   "app": [
+    0.3281,
+    0.0
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-077 week-026",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.854,
+   "unusual": false,
+   "seconds": 18.3,
+   "main": [
+    0.7212,
+    0.5596
+   ],
+   "second_look": false,
+   "app": [
+    0.7212,
+    0.5596
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-070 week-005",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.864,
+   "unusual": false,
+   "seconds": 25.6,
+   "main": [
+    0.8127,
+    0.0
+   ],
+   "second_look": false,
+   "app": [
+    0.8127,
+    0.0
+   ],
+   "stops": false
+  },
+  {
+   "id": "Patient-070 week-019",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.532,
+   "unusual": false,
+   "seconds": 17.5,
+   "main": [
+    0.0753,
+    null
+   ],
+   "second_look": true,
+   "agreement_again": 0.592,
+   "app": [
+    0.1151,
+    0.0
+   ],
+   "stops": true
+  },
+  {
+   "id": "Patient-073 week-015",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.0,
+   "unusual": false,
+   "seconds": 18.3,
+   "main": [
+    0.0,
+    0.0
+   ],
+   "second_look": true,
+   "agreement_again": 0.0,
+   "app": [
+    0.0406,
+    0.0
+   ],
+   "stops": true
+  },
+  {
+   "id": "Patient-073 week-032",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.34,
+   "unusual": false,
+   "seconds": 17.3,
+   "main": [
+    0.5501,
+    0.0
+   ],
+   "second_look": true,
+   "agreement_again": 0.421,
+   "app": [
+    0.7212,
+    null
+   ],
+   "stops": true
+  },
+  {
+   "id": "Patient-023 week-024",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.0,
+   "unusual": false,
+   "seconds": 18.3,
+   "main": [
+    0.0,
+    null
+   ],
+   "second_look": true,
+   "agreement_again": 0.0,
+   "app": [
+    null,
+    null
+   ],
+   "stops": true
+  },
+  {
+   "id": "Patient-023 week-039",
+   "group": "after surgery",
+   "second": "nnunet_brats21",
+   "agreement": 0.148,
+   "unusual": false,
+   "seconds": 18.2,
+   "main": [
+    0.0217,
+    0.0
+   ],
+   "second_look": true,
+   "agreement_again": 0.172,
+   "app": [
+    0.4271,
+    0.0
+   ],
+   "stops": true
+  }
+ ]
+}

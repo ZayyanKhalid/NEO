@@ -1,0 +1,50 @@
+{
+ "id": "parry-2018",
+ "title": "Evaluation of intracranial tuberculomas using DWI, MR spectroscopy and SWI",
+ "organisation": "Parry AH et al., Br J Radiol",
+ "year": 2018,
+ "url": "https://doi.org/10.1259/bjr.20180342",
+ "kind": "study",
+ "read_level": "abstract",
+ "license": "abstract only",
+ "status": "current",
+ "superseded_by": null,
+ "region": "international",
+ "verified_on": "2026-12-23",
+ "chunks": [
+  {
+   "id": "parry-2018#1",
+   "topics": [
+    "differential",
+    "swi",
+    "glioma",
+    "metastasis",
+    "tumor"
+   ],
+   "text": "In 116 patients, a complete, regular dark peripheral ring on SWI was seen in 58% of tuberculomas and in none of the malignant lesions."
+  },
+  {
+   "id": "parry-2018#2",
+   "topics": [
+    "differential",
+    "dwi",
+    "adc",
+    "glioma",
+    "metastasis",
+    "tumor"
+   ],
+   "text": "Apparent diffusion coefficient did not differ significantly between tuberculomas and metastases or high-grade gliomas, so diffusion imaging offered no clear advantage."
+  },
+  {
+   "id": "parry-2018#3",
+   "topics": [
+    "differential",
+    "spectroscopy",
+    "glioma",
+    "metastasis",
+    "tumor"
+   ],
+   "text": "The choline/creatine ratio was lower in tuberculomas (1.36) than in malignant lesions (2.63)."
+  }
+ ]
+}

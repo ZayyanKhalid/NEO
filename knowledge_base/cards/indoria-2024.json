@@ -1,0 +1,27 @@
+{
+ "id": "indoria-2024",
+ "title": "Radiomics features for the discrimination of tuberculomas from high grade gliomas and metastasis",
+ "organisation": "Indoria A et al., Neuroradiology",
+ "year": 2024,
+ "url": "https://doi.org/10.1007/s00234-024-03435-7",
+ "kind": "study",
+ "read_level": "abstract",
+ "license": "abstract only",
+ "status": "current",
+ "superseded_by": null,
+ "region": "international",
+ "verified_on": "2026-12-23",
+ "chunks": [
+  {
+   "id": "indoria-2024#1",
+   "topics": [
+    "differential",
+    "tumor",
+    "glioma",
+    "metastasis",
+    "tuberculoma"
+   ],
+   "text": "Tuberculomas show variable MRI signal that overlaps with glioma and metastasis on conventional imaging. An accurate diagnosis can prevent unnecessary neurosurgical excision."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "label-dexamethasone",
+ "title": "Dexamethasone tablets, US prescribing information",
+ "organisation": "US FDA label (openFDA)",
+ "year": 2025,
+ "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01cfaa3e-5e30-18fa-e063-6394a90a084e",
+ "kind": "drug label",
+ "read_level": "contraindications and interactions",
+ "license": "public domain",
+ "status": "current",
+ "superseded_by": null,
+ "region": "international",
+ "verified_on": "2026-12-23",
+ "chunks": [
+  {
+   "id": "label-dexamethasone#1",
+   "topics": [
+    "dexamethasone",
+    "corticosteroid",
+    "steroid",
+    "fungal",
+    "contraindication",
+    "diabetes"
+   ],
+   "text": "Dexamethasone is contraindicated in systemic fungal infection. Corticosteroids can raise blood glucose, so diabetes treatment may need adjusting."
+  }
+ ]
+}

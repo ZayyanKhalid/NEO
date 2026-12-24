@@ -1,0 +1,27 @@
+{
+ "id": "who-cns5-2021",
+ "title": "The 2021 WHO Classification of Tumors of the Central Nervous System: a summary",
+ "organisation": "Louis DN et al., Neuro-Oncology",
+ "year": 2021,
+ "url": "https://doi.org/10.1093/neuonc/noab106",
+ "kind": "guideline",
+ "read_level": "abstract",
+ "license": "abstract only",
+ "status": "current",
+ "superseded_by": null,
+ "region": "international",
+ "verified_on": "2026-12-23",
+ "chunks": [
+  {
+   "id": "who-cns5-2021#1",
+   "topics": [
+    "classification",
+    "who",
+    "grade",
+    "molecular",
+    "diagnosis"
+   ],
+   "text": "The fifth WHO classification, published in 2021, gives molecular tests a larger role alongside histology and asks for integrated diagnoses and layered reports."
+  }
+ ]
+}

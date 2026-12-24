@@ -1,0 +1,82 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { suite: [imaging, security, workflow, models] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-dev.txt
+      - run: ruff check .
+        if: matrix.suite == 'imaging'
+      - run: python -m pytest -q backend/tests/test_${{ matrix.suite }}.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+  e2e:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-dev.txt
+      - run: npm ci && npm run build && npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run e2e
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-report, path: frontend/playwright-report }
+
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # CVE-2026-137940 (Pillow ImageMath with a crafted TIFF): no fix yet. We never use ImageMath and only open PNG and JPEG. Remove when Pillow is fixed.
+      - run: pip install pip-audit && pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: frontend
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest git /repo --config /repo/.gitleaks.toml --redact
+
+  containers:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, start and check the whole stack
+        run: |
+          printf 'NEO_MASTER_KEY=%s\nPOSTGRES_PASSWORD=%s\nSITE_ADDRESS=localhost\n' "$(openssl rand -base64 32)" "$(openssl rand -hex 16)" > .env
+          docker compose up -d --build
+          for i in $(seq 60); do curl -fsk https://localhost/api/health && break; sleep 3; done
+          curl -fsk https://localhost/api/health
+          curl -fsk https://localhost/ | grep -q NEO
+      - if: failure()
+        run: docker compose logs --tail 100

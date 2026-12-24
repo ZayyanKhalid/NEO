@@ -1,0 +1,37 @@
+{
+ "id": "sno-eano-seizure-2021",
+ "title": "SNO and EANO practice guideline update: anticonvulsant prophylaxis in patients with newly diagnosed brain tumors",
+ "organisation": "Walbert T et al., Neuro-Oncology",
+ "year": 2021,
+ "url": "https://doi.org/10.1093/neuonc/noab152",
+ "kind": "guideline",
+ "read_level": "abstract with recommendations",
+ "license": "abstract only",
+ "status": "current",
+ "superseded_by": null,
+ "region": "international",
+ "verified_on": "2026-12-23",
+ "chunks": [
+  {
+   "id": "sno-eano-seizure-2021#1",
+   "topics": [
+    "seizure",
+    "prophylaxis",
+    "antiepileptic",
+    "anticonvulsant",
+    "epilepsy"
+   ],
+   "text": "Patients with a newly diagnosed brain tumor who have not had a seizure should not be prescribed antiepileptic drugs to lower the risk of seizures (level A)."
+  },
+  {
+   "id": "sno-eano-seizure-2021#2",
+   "topics": [
+    "seizure",
+    "prophylaxis",
+    "surgery",
+    "antiepileptic"
+   ],
+   "text": "For brain tumor patients having surgery, evidence is insufficient to recommend antiepileptic drugs to prevent seizures around the operation (level C)."
+  }
+ ]
+}

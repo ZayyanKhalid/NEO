@@ -1,0 +1,5 @@
+-r requirements.txt
+nilearn==0.14.1  # brain template for synthetic training and demo scans
+pip-audit==2.10.1
+pytest==9.2.0
+ruff==0.17.8

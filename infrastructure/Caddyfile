@@ -1,0 +1,8 @@
+{$SITE_ADDRESS:localhost} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy /api/* backend:8000 {
+		flush_interval -1
+	}
+	reverse_proxy frontend:3000
+}

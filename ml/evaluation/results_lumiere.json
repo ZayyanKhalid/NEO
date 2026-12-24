@@ -1,0 +1,1554 @@
+{
+ "reference": "HD-GLIO outlines supplied with LUMIERE. Made by software, not by experts, so these are agreement scores",
+ "selection": "random.Random(1), fixed before any image was opened",
+ "groups": {
+  "before surgery": {
+   "scans": 20,
+   "networks_disagree": 1,
+   "whole_neo": {
+    "mean": 0.7648,
+    "median": 0.8063,
+    "scans": 20
+   },
+   "whole_nnunet": {
+    "mean": 0.826,
+    "median": 0.8432,
+    "scans": 20
+   },
+   "whole_nnunet_higher": 20,
+   "enhancing_neo": {
+    "mean": 0.7995,
+    "median": 0.8357,
+    "scans": 20
+   },
+   "enhancing_nnunet": {
+    "mean": 0.8664,
+    "median": 0.9031,
+    "scans": 20
+   },
+   "enhancing_nnunet_higher": 19
+  },
+  "after surgery": {
+   "scans": 16,
+   "networks_disagree": 8,
+   "whole_neo": {
+    "mean": 0.6078,
+    "median": 0.7319,
+    "scans": 15
+   },
+   "whole_nnunet": {
+    "mean": 0.579,
+    "median": 0.7456,
+    "scans": 15
+   },
+   "whole_nnunet_higher": 11,
+   "enhancing_neo": {
+    "mean": 0.4488,
+    "median": 0.5596,
+    "scans": 13
+   },
+   "enhancing_nnunet": {
+    "mean": 0.5135,
+    "median": 0.7825,
+    "scans": 13
+   },
+   "enhancing_nnunet_higher": 8
+  }
+ },
+ "pairs": [
+  {
+   "patient": "Patient-074",
+   "dates": [
+    "week-026",
+    "week-039"
+   ],
+   "expert_rating": "PD",
+   "neo": [
+    0.02,
+    10.65
+   ],
+   "nnunet": [
+    0.94,
+    9.13
+   ],
+   "hd_glio": [
+    0.0,
+    9.57
+   ]
+  },
+  {
+   "patient": "Patient-059",
+   "dates": [
+    "week-014",
+    "week-024"
+   ],
+   "expert_rating": "PD",
+   "neo": [
+    2.14,
+    8.26
+   ],
+   "nnunet": [
+    4.39,
+    8.76
+   ],
+   "hd_glio": [
+    2.9,
+    8.43
+   ]
+  },
+  {
+   "patient": "Patient-061",
+   "dates": [
+    "week-022",
+    "week-027"
+   ],
+   "expert_rating": "PD",
+   "neo": [
+    0.54,
+    0.18
+   ],
+   "nnunet": [
+    0.28,
+    0.15
+   ],
+   "hd_glio": [
+    0.19,
+    0.11
+   ]
+  },
+  {
+   "patient": "Patient-049",
+   "dates": [
+    "week-019",
+    "week-029"
+   ],
+   "expert_rating": "PD",
+   "neo": [
+    16.66,
+    10.63
+   ],
+   "nnunet": [
+    15.14,
+    13.37
+   ],
+   "hd_glio": [
+    13.0,
+    10.23
+   ]
+  },
+  {
+   "patient": "Patient-077",
+   "dates": [
+    "week-014",
+    "week-026"
+   ],
+   "expert_rating": "PD",
+   "neo": [
+    5.78,
+    2.51
+   ],
+   "nnunet": [
+    6.09,
+    4.6
+   ],
+   "hd_glio": [
+    0.0,
+    2.17
+   ]
+  },
+  {
+   "patient": "Patient-070",
+   "dates": [
+    "week-005",
+    "week-019"
+   ],
+   "expert_rating": "SD",
+   "neo": [
+    0.48,
+    0.0
+   ],
+   "nnunet": [
+    0.25,
+    0.18
+   ],
+   "hd_glio": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "patient": "Patient-073",
+   "dates": [
+    "week-015",
+    "week-032"
+   ],
+   "expert_rating": "SD",
+   "neo": [
+    0.12,
+    0.07
+   ],
+   "nnunet": [
+    0.29,
+    0.0
+   ],
+   "hd_glio": [
+    0.55,
+    0.0
+   ]
+  },
+  {
+   "patient": "Patient-023",
+   "dates": [
+    "week-024",
+    "week-039"
+   ],
+   "expert_rating": "SD",
+   "neo": [
+    0.0,
+    0.0
+   ],
+   "nnunet": [
+    0.0,
+    0.0
+   ],
+   "hd_glio": [
+    0.0,
+    0.08
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "patient": "Patient-004",
+   "date": "week-000-1",
+   "when": "before surgery",
+   "voxel_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.912,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    20,
+    27
+   ],
+   "whole": {
+    "neo": 0.8248,
+    "nnunet": 0.8629,
+    "neo_and_nnunet": 0.9212,
+    "ml": {
+     "neo": 146.61,
+     "nnunet": 160.93,
+     "hd_glio": 126.79
+    }
+   },
+   "enhancing": {
+    "neo": 0.8453,
+    "nnunet": 0.9142,
+    "neo_and_nnunet": 0.8397,
+    "ml": {
+     "neo": 45.36,
+     "nnunet": 47.21,
+     "hd_glio": 43.54
+    }
+   }
+  },
+  {
+   "patient": "Patient-005",
+   "date": "week-000-1",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.57,
+    0.57,
+    6.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.878,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    18,
+    27
+   ],
+   "whole": {
+    "neo": 0.8001,
+    "nnunet": 0.8372,
+    "neo_and_nnunet": 0.924,
+    "ml": {
+     "neo": 139.38,
+     "nnunet": 137.48,
+     "hd_glio": 104.56
+    }
+   },
+   "enhancing": {
+    "neo": 0.8549,
+    "nnunet": 0.8857,
+    "neo_and_nnunet": 0.8177,
+    "ml": {
+     "neo": 40.46,
+     "nnunet": 47.81,
+     "hd_glio": 44.23
+    }
+   }
+  },
+  {
+   "patient": "Patient-006",
+   "date": "week-000",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.43,
+    4.8,
+    0.43
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.888,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    31
+   ],
+   "whole": {
+    "neo": 0.8761,
+    "nnunet": 0.9074,
+    "neo_and_nnunet": 0.9457,
+    "ml": {
+     "neo": 244.03,
+     "nnunet": 247.79,
+     "hd_glio": 216.73
+    }
+   },
+   "enhancing": {
+    "neo": 0.8306,
+    "nnunet": 0.9027,
+    "neo_and_nnunet": 0.8484,
+    "ml": {
+     "neo": 36.75,
+     "nnunet": 42.36,
+     "hd_glio": 40.87
+    }
+   }
+  },
+  {
+   "patient": "Patient-007",
+   "date": "week-000",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.57,
+    0.57,
+    6.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.823,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    17,
+    29
+   ],
+   "whole": {
+    "neo": 0.7374,
+    "nnunet": 0.7437,
+    "neo_and_nnunet": 0.9285,
+    "ml": {
+     "neo": 184.12,
+     "nnunet": 190.01,
+     "hd_glio": 113.19
+    }
+   },
+   "enhancing": {
+    "neo": 0.3387,
+    "nnunet": 0.1948,
+    "neo_and_nnunet": 0.6392,
+    "ml": {
+     "neo": 32.23,
+     "nnunet": 52.09,
+     "hd_glio": 9.89
+    }
+   }
+  },
+  {
+   "patient": "Patient-012",
+   "date": "week-000-1",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.57,
+    0.57,
+    6.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.857,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    17,
+    27
+   ],
+   "whole": {
+    "neo": 0.6051,
+    "nnunet": 0.6489,
+    "neo_and_nnunet": 0.9112,
+    "ml": {
+     "neo": 73.28,
+     "nnunet": 76.09,
+     "hd_glio": 39.09
+    }
+   },
+   "enhancing": {
+    "neo": 0.8107,
+    "nnunet": 0.9,
+    "neo_and_nnunet": 0.7785,
+    "ml": {
+     "neo": 24.51,
+     "nnunet": 30.85,
+     "hd_glio": 27.27
+    }
+   }
+  },
+  {
+   "patient": "Patient-018",
+   "date": "week-000",
+   "when": "before surgery",
+   "voxel_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.809,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    21,
+    25
+   ],
+   "whole": {
+    "neo": 0.8125,
+    "nnunet": 0.8411,
+    "neo_and_nnunet": 0.8562,
+    "ml": {
+     "neo": 14.9,
+     "nnunet": 17.52,
+     "hd_glio": 13.99
+    }
+   },
+   "enhancing": {
+    "neo": 0.8409,
+    "nnunet": 0.9117,
+    "neo_and_nnunet": 0.8327,
+    "ml": {
+     "neo": 0.79,
+     "nnunet": 0.82,
+     "hd_glio": 0.75
+    }
+   }
+  },
+  {
+   "patient": "Patient-021",
+   "date": "week-000-1",
+   "when": "before surgery",
+   "voxel_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.89,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    21,
+    27
+   ],
+   "whole": {
+    "neo": 0.8226,
+    "nnunet": 0.899,
+    "neo_and_nnunet": 0.8879,
+    "ml": {
+     "neo": 42.51,
+     "nnunet": 38.27,
+     "hd_glio": 32.71
+    }
+   },
+   "enhancing": {
+    "neo": 0.7016,
+    "nnunet": 0.8996,
+    "neo_and_nnunet": 0.7024,
+    "ml": {
+     "neo": 4.96,
+     "nnunet": 7.13,
+     "hd_glio": 6.95
+    }
+   }
+  },
+  {
+   "patient": "Patient-022",
+   "date": "week-000",
+   "when": "before surgery",
+   "voxel_mm": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.926,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    38,
+    50
+   ],
+   "whole": {
+    "neo": 0.792,
+    "nnunet": 0.8,
+    "neo_and_nnunet": 0.9249,
+    "ml": {
+     "neo": 162.55,
+     "nnunet": 160.52,
+     "hd_glio": 110.64
+    }
+   },
+   "enhancing": {
+    "neo": 0.8836,
+    "nnunet": 0.952,
+    "neo_and_nnunet": 0.8991,
+    "ml": {
+     "neo": 48.56,
+     "nnunet": 46.46,
+     "hd_glio": 45.67
+    }
+   }
+  },
+  {
+   "patient": "Patient-023",
+   "date": "week-024",
+   "when": "after surgery",
+   "voxel_mm": [
+    0.43,
+    0.43,
+    3.6
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.0,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    20,
+    32
+   ],
+   "whole": {
+    "neo": 0.0,
+    "nnunet": null,
+    "neo_and_nnunet": 0.0,
+    "ml": {
+     "neo": 3.83,
+     "nnunet": 0.0,
+     "hd_glio": 0.0
+    }
+   },
+   "enhancing": {
+    "neo": null,
+    "nnunet": null,
+    "neo_and_nnunet": null,
+    "ml": {
+     "neo": 0.0,
+     "nnunet": 0.0,
+     "hd_glio": 0.0
+    }
+   }
+  },
+  {
+   "patient": "Patient-023",
+   "date": "week-039",
+   "when": "after surgery",
+   "voxel_mm": [
+    0.43,
+    0.43,
+    3.6
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.0,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    20,
+    33
+   ],
+   "whole": {
+    "neo": 0.0217,
+    "nnunet": 0.2691,
+    "neo_and_nnunet": 0.0198,
+    "ml": {
+     "neo": 3.4,
+     "nnunet": 0.22,
+     "hd_glio": 1.24
+    }
+   },
+   "enhancing": {
+    "neo": 0.0,
+    "nnunet": 0.0,
+    "neo_and_nnunet": null,
+    "ml": {
+     "neo": 0.0,
+     "nnunet": 0.0,
+     "hd_glio": 0.08
+    }
+   }
+  },
+  {
+   "patient": "Patient-027",
+   "date": "week-000-1",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.43,
+    4.8,
+    0.43
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.956,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    17
+   ],
+   "whole": {
+    "neo": 0.5972,
+    "nnunet": 0.6453,
+    "neo_and_nnunet": 0.9334,
+    "ml": {
+     "neo": 143.59,
+     "nnunet": 128.43,
+     "hd_glio": 62.08
+    }
+   },
+   "enhancing": {
+    "neo": 0.633,
+    "nnunet": 0.6863,
+    "neo_and_nnunet": 0.7064,
+    "ml": {
+     "neo": 16.07,
+     "nnunet": 21.14,
+     "hd_glio": 11.37
+    }
+   }
+  },
+  {
+   "patient": "Patient-028",
+   "date": "week-000-1",
+   "when": "before surgery",
+   "voxel_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.842,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    21,
+    31
+   ],
+   "whole": {
+    "neo": 0.9154,
+    "nnunet": 0.948,
+    "neo_and_nnunet": 0.9496,
+    "ml": {
+     "neo": 189.83,
+     "nnunet": 184.92,
+     "hd_glio": 173.38
+    }
+   },
+   "enhancing": {
+    "neo": 0.7251,
+    "nnunet": 0.8879,
+    "neo_and_nnunet": 0.702,
+    "ml": {
+     "neo": 9.65,
+     "nnunet": 13.94,
+     "hd_glio": 13.35
+    }
+   }
+  },
+  {
+   "patient": "Patient-030",
+   "date": "week-000",
+   "when": "before surgery",
+   "voxel_mm": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.934,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    37,
+    38
+   ],
+   "whole": {
+    "neo": 0.7123,
+    "nnunet": 0.8344,
+    "neo_and_nnunet": 0.8441,
+    "ml": {
+     "neo": 53.8,
+     "nnunet": 40.26,
+     "hd_glio": 31.35
+    }
+   },
+   "enhancing": {
+    "neo": 0.8711,
+    "nnunet": 0.9237,
+    "neo_and_nnunet": 0.8971,
+    "ml": {
+     "neo": 18.87,
+     "nnunet": 17.98,
+     "hd_glio": 18.99
+    }
+   }
+  },
+  {
+   "patient": "Patient-036",
+   "date": "week-000",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.43,
+    0.43,
+    6.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.88,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    18,
+    16
+   ],
+   "whole": {
+    "neo": 0.4565,
+    "nnunet": 0.7418,
+    "neo_and_nnunet": 0.6415,
+    "ml": {
+     "neo": 21.58,
+     "nnunet": 11.39,
+     "hd_glio": 7.19
+    }
+   },
+   "enhancing": {
+    "neo": 0.8036,
+    "nnunet": 0.9192,
+    "neo_and_nnunet": 0.8168,
+    "ml": {
+     "neo": 6.09,
+     "nnunet": 5.6,
+     "hd_glio": 5.37
+    }
+   }
+  },
+  {
+   "patient": "Patient-041",
+   "date": "week-000",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.43,
+    4.8,
+    0.43
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.965,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    18
+   ],
+   "whole": {
+    "neo": 0.831,
+    "nnunet": 0.8563,
+    "neo_and_nnunet": 0.9485,
+    "ml": {
+     "neo": 124.99,
+     "nnunet": 121.11,
+     "hd_glio": 96.0
+    }
+   },
+   "enhancing": {
+    "neo": 0.8995,
+    "nnunet": 0.9472,
+    "neo_and_nnunet": 0.901,
+    "ml": {
+     "neo": 56.16,
+     "nnunet": 57.53,
+     "hd_glio": 60.92
+    }
+   }
+  },
+  {
+   "patient": "Patient-049",
+   "date": "week-019",
+   "when": "after surgery",
+   "voxel_mm": [
+    0.57,
+    0.57,
+    6.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.93,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    18,
+    28
+   ],
+   "whole": {
+    "neo": 0.8754,
+    "nnunet": 0.8964,
+    "neo_and_nnunet": 0.9254,
+    "ml": {
+     "neo": 132.61,
+     "nnunet": 137.65,
+     "hd_glio": 112.91
+    }
+   },
+   "enhancing": {
+    "neo": 0.8477,
+    "nnunet": 0.9136,
+    "neo_and_nnunet": 0.8816,
+    "ml": {
+     "neo": 16.66,
+     "nnunet": 15.14,
+     "hd_glio": 13.0
+    }
+   }
+  },
+  {
+   "patient": "Patient-049",
+   "date": "week-029",
+   "when": "after surgery",
+   "voxel_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.91,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    22,
+    27
+   ],
+   "whole": {
+    "neo": 0.8436,
+    "nnunet": 0.8462,
+    "neo_and_nnunet": 0.9003,
+    "ml": {
+     "neo": 97.06,
+     "nnunet": 106.71,
+     "hd_glio": 79.53
+    }
+   },
+   "enhancing": {
+    "neo": 0.8096,
+    "nnunet": 0.8271,
+    "neo_and_nnunet": 0.7716,
+    "ml": {
+     "neo": 10.63,
+     "nnunet": 13.37,
+     "hd_glio": 10.23
+    }
+   }
+  },
+  {
+   "patient": "Patient-052",
+   "date": "week-000",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.41,
+    5.0,
+    0.41
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.933,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    17
+   ],
+   "whole": {
+    "neo": 0.8301,
+    "nnunet": 0.9057,
+    "neo_and_nnunet": 0.8879,
+    "ml": {
+     "neo": 117.99,
+     "nnunet": 98.26,
+     "hd_glio": 88.34
+    }
+   },
+   "enhancing": {
+    "neo": 0.8101,
+    "nnunet": 0.8967,
+    "neo_and_nnunet": 0.8651,
+    "ml": {
+     "neo": 23.06,
+     "nnunet": 20.43,
+     "hd_glio": 17.35
+    }
+   }
+  },
+  {
+   "patient": "Patient-059",
+   "date": "week-014",
+   "when": "after surgery",
+   "voxel_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.651,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    23,
+    26
+   ],
+   "whole": {
+    "neo": 0.9141,
+    "nnunet": 0.9311,
+    "neo_and_nnunet": 0.9255,
+    "ml": {
+     "neo": 62.23,
+     "nnunet": 62.75,
+     "hd_glio": 57.36
+    }
+   },
+   "enhancing": {
+    "neo": 0.7607,
+    "nnunet": 0.7825,
+    "neo_and_nnunet": 0.6148,
+    "ml": {
+     "neo": 2.14,
+     "nnunet": 4.39,
+     "hd_glio": 2.9
+    }
+   }
+  },
+  {
+   "patient": "Patient-059",
+   "date": "week-024",
+   "when": "after surgery",
+   "voxel_mm": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.852,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    37,
+    52
+   ],
+   "whole": {
+    "neo": 0.9237,
+    "nnunet": 0.9461,
+    "neo_and_nnunet": 0.9443,
+    "ml": {
+     "neo": 99.94,
+     "nnunet": 103.19,
+     "hd_glio": 95.58
+    }
+   },
+   "enhancing": {
+    "neo": 0.8874,
+    "nnunet": 0.9359,
+    "neo_and_nnunet": 0.9022,
+    "ml": {
+     "neo": 8.26,
+     "nnunet": 8.76,
+     "hd_glio": 8.43
+    }
+   }
+  },
+  {
+   "patient": "Patient-061",
+   "date": "week-022",
+   "when": "after surgery",
+   "voxel_mm": [
+    0.45,
+    0.45,
+    6.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.418,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    29
+   ],
+   "whole": {
+    "neo": 0.7438,
+    "nnunet": 0.8468,
+    "neo_and_nnunet": 0.8441,
+    "ml": {
+     "neo": 44.19,
+     "nnunet": 36.19,
+     "hd_glio": 26.65
+    }
+   },
+   "enhancing": {
+    "neo": 0.5248,
+    "nnunet": 0.8142,
+    "neo_and_nnunet": 0.6451,
+    "ml": {
+     "neo": 0.54,
+     "nnunet": 0.28,
+     "hd_glio": 0.19
+    }
+   }
+  },
+  {
+   "patient": "Patient-061",
+   "date": "week-027",
+   "when": "after surgery",
+   "voxel_mm": [
+    0.9,
+    0.87,
+    0.87
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.549,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    20,
+    43
+   ],
+   "whole": {
+    "neo": 0.8618,
+    "nnunet": 0.8229,
+    "neo_and_nnunet": 0.7514,
+    "ml": {
+     "neo": 27.03,
+     "nnunet": 42.48,
+     "hd_glio": 30.02
+    }
+   },
+   "enhancing": {
+    "neo": 0.6227,
+    "nnunet": 0.8825,
+    "neo_and_nnunet": 0.7134,
+    "ml": {
+     "neo": 0.18,
+     "nnunet": 0.15,
+     "hd_glio": 0.11
+    }
+   }
+  },
+  {
+   "patient": "Patient-066",
+   "date": "week-000",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.43,
+    0.43,
+    3.6
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.945,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    32
+   ],
+   "whole": {
+    "neo": 0.9204,
+    "nnunet": 0.9529,
+    "neo_and_nnunet": 0.943,
+    "ml": {
+     "neo": 229.96,
+     "nnunet": 223.54,
+     "hd_glio": 213.61
+    }
+   },
+   "enhancing": {
+    "neo": 0.8889,
+    "nnunet": 0.9597,
+    "neo_and_nnunet": 0.9106,
+    "ml": {
+     "neo": 56.63,
+     "nnunet": 50.88,
+     "hd_glio": 49.26
+    }
+   }
+  },
+  {
+   "patient": "Patient-070",
+   "date": "week-005",
+   "when": "after surgery",
+   "voxel_mm": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.739,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    37,
+    56
+   ],
+   "whole": {
+    "neo": 0.8127,
+    "nnunet": 0.8742,
+    "neo_and_nnunet": 0.8698,
+    "ml": {
+     "neo": 56.27,
+     "nnunet": 49.77,
+     "hd_glio": 41.48
+    }
+   },
+   "enhancing": {
+    "neo": 0.0,
+    "nnunet": 0.0,
+    "neo_and_nnunet": 0.0339,
+    "ml": {
+     "neo": 0.48,
+     "nnunet": 0.25,
+     "hd_glio": 0.0
+    }
+   }
+  },
+  {
+   "patient": "Patient-070",
+   "date": "week-019",
+   "when": "after surgery",
+   "voxel_mm": [
+    0.57,
+    0.57,
+    6.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.193,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    28
+   ],
+   "whole": {
+    "neo": 0.0753,
+    "nnunet": 0.1236,
+    "neo_and_nnunet": 0.503,
+    "ml": {
+     "neo": 15.04,
+     "nnunet": 8.39,
+     "hd_glio": 0.6
+    }
+   },
+   "enhancing": {
+    "neo": null,
+    "nnunet": 0.0,
+    "neo_and_nnunet": 0.0,
+    "ml": {
+     "neo": 0.0,
+     "nnunet": 0.18,
+     "hd_glio": 0.0
+    }
+   }
+  },
+  {
+   "patient": "Patient-073",
+   "date": "week-015",
+   "when": "after surgery",
+   "voxel_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.091,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    20,
+    25
+   ],
+   "whole": {
+    "neo": 0.0,
+    "nnunet": 0.0105,
+    "neo_and_nnunet": 0.0,
+    "ml": {
+     "neo": 4.72,
+     "nnunet": 25.29,
+     "hd_glio": 2.6
+    }
+   },
+   "enhancing": {
+    "neo": 0.0,
+    "nnunet": 0.143,
+    "neo_and_nnunet": 0.0,
+    "ml": {
+     "neo": 0.12,
+     "nnunet": 0.29,
+     "hd_glio": 0.55
+    }
+   }
+  },
+  {
+   "patient": "Patient-073",
+   "date": "week-032",
+   "when": "after surgery",
+   "voxel_mm": [
+    0.57,
+    0.57,
+    6.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.022,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    17,
+    27
+   ],
+   "whole": {
+    "neo": 0.5501,
+    "nnunet": 0.2637,
+    "neo_and_nnunet": 0.2834,
+    "ml": {
+     "neo": 18.2,
+     "nnunet": 27.17,
+     "hd_glio": 8.05
+    }
+   },
+   "enhancing": {
+    "neo": 0.0,
+    "nnunet": null,
+    "neo_and_nnunet": 0.0,
+    "ml": {
+     "neo": 0.07,
+     "nnunet": 0.0,
+     "hd_glio": 0.0
+    }
+   }
+  },
+  {
+   "patient": "Patient-074",
+   "date": "week-026",
+   "when": "after surgery",
+   "voxel_mm": [
+    0.43,
+    0.43,
+    6.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.013,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    16
+   ],
+   "whole": {
+    "neo": 0.7131,
+    "nnunet": 0.1391,
+    "neo_and_nnunet": 0.1872,
+    "ml": {
+     "neo": 20.59,
+     "nnunet": 13.54,
+     "hd_glio": 18.84
+    }
+   },
+   "enhancing": {
+    "neo": 0.0,
+    "nnunet": 0.0,
+    "neo_and_nnunet": 0.0,
+    "ml": {
+     "neo": 0.02,
+     "nnunet": 0.94,
+     "hd_glio": 0.0
+    }
+   }
+  },
+  {
+   "patient": "Patient-074",
+   "date": "week-039",
+   "when": "after surgery",
+   "voxel_mm": [
+    0.49,
+    3.3,
+    0.49
+   ],
+   "out_of_distribution": true,
+   "agreement": 0.891,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    18
+   ],
+   "whole": {
+    "neo": 0.7319,
+    "nnunet": 0.591,
+    "neo_and_nnunet": 0.5879,
+    "ml": {
+     "neo": 30.36,
+     "nnunet": 15.13,
+     "hd_glio": 22.49
+    }
+   },
+   "enhancing": {
+    "neo": 0.8215,
+    "nnunet": 0.9076,
+    "neo_and_nnunet": 0.8627,
+    "ml": {
+     "neo": 10.65,
+     "nnunet": 9.13,
+     "hd_glio": 9.57
+    }
+   }
+  },
+  {
+   "patient": "Patient-077",
+   "date": "week-014",
+   "when": "after surgery",
+   "voxel_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.863,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    20,
+    26
+   ],
+   "whole": {
+    "neo": 0.3281,
+    "nnunet": 0.3782,
+    "neo_and_nnunet": 0.7908,
+    "ml": {
+     "neo": 27.66,
+     "nnunet": 23.34,
+     "hd_glio": 5.44
+    }
+   },
+   "enhancing": {
+    "neo": 0.0,
+    "nnunet": 0.0,
+    "neo_and_nnunet": 0.2185,
+    "ml": {
+     "neo": 5.78,
+     "nnunet": 6.09,
+     "hd_glio": 0.0
+    }
+   }
+  },
+  {
+   "patient": "Patient-077",
+   "date": "week-026",
+   "when": "after surgery",
+   "voxel_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.819,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    21,
+    28
+   ],
+   "whole": {
+    "neo": 0.7212,
+    "nnunet": 0.7456,
+    "neo_and_nnunet": 0.854,
+    "ml": {
+     "neo": 32.65,
+     "nnunet": 31.72,
+     "hd_glio": 19.66
+    }
+   },
+   "enhancing": {
+    "neo": 0.5596,
+    "nnunet": 0.4691,
+    "neo_and_nnunet": 0.3263,
+    "ml": {
+     "neo": 2.51,
+     "nnunet": 4.6,
+     "hd_glio": 2.17
+    }
+   }
+  },
+  {
+   "patient": "Patient-081",
+   "date": "week-000-1",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.43,
+    4.8,
+    0.43
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.962,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    34,
+    41
+   ],
+   "whole": {
+    "neo": 0.7624,
+    "nnunet": 0.8177,
+    "neo_and_nnunet": 0.9143,
+    "ml": {
+     "neo": 134.84,
+     "nnunet": 119.78,
+     "hd_glio": 89.53
+    }
+   },
+   "enhancing": {
+    "neo": 0.7919,
+    "nnunet": 0.8619,
+    "neo_and_nnunet": 0.8888,
+    "ml": {
+     "neo": 37.06,
+     "nnunet": 34.24,
+     "hd_glio": 27.59
+    }
+   }
+  },
+  {
+   "patient": "Patient-087",
+   "date": "week-000-1",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.57,
+    0.57,
+    6.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.936,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    28
+   ],
+   "whole": {
+    "neo": 0.7246,
+    "nnunet": 0.8453,
+    "neo_and_nnunet": 0.8651,
+    "ml": {
+     "neo": 38.38,
+     "nnunet": 30.74,
+     "hd_glio": 23.01
+    }
+   },
+   "enhancing": {
+    "neo": 0.9028,
+    "nnunet": 0.9409,
+    "neo_and_nnunet": 0.91,
+    "ml": {
+     "neo": 12.52,
+     "nnunet": 13.22,
+     "hd_glio": 12.25
+    }
+   }
+  },
+  {
+   "patient": "Patient-088",
+   "date": "week-000-1",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.43,
+    4.8,
+    0.43
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.906,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    31
+   ],
+   "whole": {
+    "neo": 0.8866,
+    "nnunet": 0.9315,
+    "neo_and_nnunet": 0.9263,
+    "ml": {
+     "neo": 110.71,
+     "nnunet": 108.3,
+     "hd_glio": 97.74
+    }
+   },
+   "enhancing": {
+    "neo": 0.8955,
+    "nnunet": 0.9405,
+    "neo_and_nnunet": 0.9208,
+    "ml": {
+     "neo": 35.89,
+     "nnunet": 33.61,
+     "hd_glio": 31.4
+    }
+   }
+  },
+  {
+   "patient": "Patient-089",
+   "date": "week-000-1",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.875,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    37,
+    58
+   ],
+   "whole": {
+    "neo": 0.8872,
+    "nnunet": 0.9217,
+    "neo_and_nnunet": 0.933,
+    "ml": {
+     "neo": 171.47,
+     "nnunet": 154.97,
+     "hd_glio": 141.16
+    }
+   },
+   "enhancing": {
+    "neo": 0.8602,
+    "nnunet": 0.8991,
+    "neo_and_nnunet": 0.8266,
+    "ml": {
+     "neo": 12.2,
+     "nnunet": 13.0,
+     "hd_glio": 11.72
+    }
+   }
+  },
+  {
+   "patient": "Patient-090",
+   "date": "week-000-1",
+   "when": "before surgery",
+   "voxel_mm": [
+    0.45,
+    0.45,
+    6.0
+   ],
+   "out_of_distribution": false,
+   "agreement": 0.515,
+   "brain": "already_skull_stripped",
+   "seconds": [
+    19,
+    31
+   ],
+   "whole": {
+    "neo": 0.5024,
+    "nnunet": 0.5786,
+    "neo_and_nnunet": 0.4564,
+    "ml": {
+     "neo": 41.34,
+     "nnunet": 16.9,
+     "hd_glio": 18.39
+    }
+   },
+   "enhancing": {
+    "neo": 0.8024,
+    "nnunet": 0.9035,
+    "neo_and_nnunet": 0.7604,
+    "ml": {
+     "neo": 1.03,
+     "nnunet": 1.34,
+     "hd_glio": 1.34
+    }
+   }
+  }
+ ]
+}

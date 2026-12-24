@@ -1,0 +1,38 @@
+{
+ "id": "rano-2023",
+ "title": "RANO 2.0: update to the Response Assessment in Neuro-Oncology criteria for high- and low-grade gliomas in adults",
+ "organisation": "Wen PY et al., J Clin Oncol",
+ "year": 2023,
+ "url": "https://doi.org/10.1200/JCO.23.01059",
+ "kind": "research definition",
+ "read_level": "abstract",
+ "license": "abstract only",
+ "status": "current",
+ "superseded_by": null,
+ "region": "international",
+ "verified_on": "2026-12-23",
+ "chunks": [
+  {
+   "id": "rano-2023#1",
+   "topics": [
+    "follow-up",
+    "baseline",
+    "radiotherapy",
+    "mri",
+    "response"
+   ],
+   "text": "In newly diagnosed glioma, the MRI after radiotherapy, not the one after surgery, is the baseline for later comparison."
+  },
+  {
+   "id": "rano-2023#2",
+   "topics": [
+    "pseudoprogression",
+    "radiotherapy",
+    "follow-up",
+    "progression",
+    "mri"
+   ],
+   "text": "Pseudoprogression is common in the 12 weeks after radiotherapy. In that period, progression has to be confirmed with a repeat MRI or with tissue. These criteria were written for clinical trials."
+  }
+ ]
+}

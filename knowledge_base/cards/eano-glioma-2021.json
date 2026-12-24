@@ -1,0 +1,225 @@
+{
+ "id": "eano-glioma-2021",
+ "title": "EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood",
+ "organisation": "European Association of Neuro-Oncology (Weller M et al., Nat Rev Clin Oncol)",
+ "year": 2021,
+ "url": "https://doi.org/10.1038/s41571-020-00447-z",
+ "kind": "guideline",
+ "read_level": "full text (Europe PMC, PMC7904519)",
+ "license": "CC BY 4.0",
+ "status": "current",
+ "superseded_by": null,
+ "region": "international",
+ "verified_on": "2026-12-23",
+ "chunks": [
+  {
+   "id": "eano-glioma-2021#1",
+   "topics": [
+    "imaging",
+    "mri",
+    "diagnosis",
+    "perfusion",
+    "pet",
+    "contrast"
+   ],
+   "text": "MRI without and with a gadolinium-based contrast agent is the first choice of imaging. It should include T2, FLAIR and 3D T1 before and after contrast. Perfusion MRI and amino acid PET can help find the best spot for tissue sampling."
+  },
+  {
+   "id": "eano-glioma-2021#2",
+   "topics": [
+    "diagnosis",
+    "tissue",
+    "biopsy",
+    "surgery"
+   ],
+   "text": "Treatment decisions in glioma are based on a tissue diagnosis that includes the relevant molecular markers. Going without tissue should be avoided unless a biopsy is too risky or the outlook is very unfavourable."
+  },
+  {
+   "id": "eano-glioma-2021#3",
+   "topics": [
+    "examination",
+    "metastasis",
+    "differential",
+    "cancer"
+   ],
+   "text": "The physical examination of a patient with a brain tumor looks for cancer elsewhere in the body, to separate primary brain tumors from metastases, and for reasons against neurosurgery."
+  },
+  {
+   "id": "eano-glioma-2021#4",
+   "topics": [
+    "referral",
+    "multidisciplinary",
+    "tumor board",
+    "neurosurgery",
+    "specialist"
+   ],
+   "text": "Management before surgery should involve a multidisciplinary discussion, ideally a dedicated tumor board, with paediatric oncology as needed. Surgery should take place in specialist centres that treat many patients."
+  },
+  {
+   "id": "eano-glioma-2021#5",
+   "topics": [
+    "idh",
+    "atrx",
+    "molecular",
+    "markers",
+    "diagnosis",
+    "testing"
+   ],
+   "text": "Immunohistochemistry for mutant IDH1 R132H and for nuclear ATRX should be routine in the assessment of diffuse gliomas. If it is negative for IDH1 R132H, IDH1 and IDH2 sequencing is advised in WHO grade 2 and 3 gliomas and in glioblastomas of patients under 55 years."
+  },
+  {
+   "id": "eano-glioma-2021#6",
+   "topics": [
+    "1p/19q",
+    "codeletion",
+    "idh",
+    "oligodendroglioma",
+    "molecular",
+    "testing"
+   ],
+   "text": "1p/19q codeletion status should be determined in all IDH-mutant gliomas that keep nuclear ATRX expression."
+  },
+  {
+   "id": "eano-glioma-2021#7",
+   "topics": [
+    "mgmt",
+    "methylation",
+    "temozolomide",
+    "glioblastoma",
+    "elderly",
+    "testing"
+   ],
+   "text": "MGMT promoter methylation status should be determined in glioblastoma, especially in elderly or frail patients, to help decide on temozolomide."
+  },
+  {
+   "id": "eano-glioma-2021#8",
+   "topics": [
+    "cdkn2a",
+    "idh",
+    "astrocytoma",
+    "grade",
+    "testing"
+   ],
+   "text": "Homozygous deletion of CDKN2A/B should be looked for in IDH-mutant astrocytomas. It marks WHO grade 4."
+  },
+  {
+   "id": "eano-glioma-2021#9",
+   "topics": [
+    "corticosteroid",
+    "steroid",
+    "edema",
+    "lymphoma",
+    "surgery"
+   ],
+   "text": "Before surgery, corticosteroids can be given to reduce tumor edema that causes symptoms, unless primary cerebral lymphoma or an inflammatory lesion is suspected."
+  },
+  {
+   "id": "eano-glioma-2021#10",
+   "topics": [
+    "surgery",
+    "resection",
+    "neurosurgery"
+   ],
+   "text": "Surgery aims to remove as much tumor as is safely feasible. Preventing new permanent neurological deficits has priority over the extent of resection. If resection is not safely feasible, a stereotactic biopsy should be performed."
+  },
+  {
+   "id": "eano-glioma-2021#11",
+   "topics": [
+    "glioblastoma",
+    "treatment",
+    "radiotherapy",
+    "temozolomide",
+    "standard of care"
+   ],
+   "text": "For IDH-wild-type glioblastoma in patients under 70 years with a Karnofsky score above 70, the standard of care is resection as feasible or biopsy, then involved-field radiotherapy with concomitant and maintenance temozolomide."
+  },
+  {
+   "id": "eano-glioma-2021#12",
+   "topics": [
+    "glioblastoma",
+    "elderly",
+    "treatment",
+    "radiotherapy",
+    "temozolomide",
+    "mgmt"
+   ],
+   "text": "Elderly patients with glioblastoma who are not candidates for combined temozolomide and radiotherapy should be treated according to MGMT promoter methylation status, with radiotherapy or temozolomide alone."
+  },
+  {
+   "id": "eano-glioma-2021#13",
+   "topics": [
+    "astrocytoma",
+    "idh",
+    "treatment",
+    "radiotherapy",
+    "chemotherapy"
+   ],
+   "text": "For IDH-mutant astrocytoma that needs further treatment, the standard is resection as feasible or biopsy, then involved-field radiotherapy and maintenance chemotherapy: PCV for WHO grade 2 and temozolomide for WHO grade 3."
+  },
+  {
+   "id": "eano-glioma-2021#14",
+   "topics": [
+    "oligodendroglioma",
+    "codeletion",
+    "treatment",
+    "radiotherapy",
+    "chemotherapy"
+   ],
+   "text": "Patients with IDH-mutant, 1p/19q-codeleted oligodendroglioma should be treated with radiotherapy followed by PCV chemotherapy; for WHO grade 2 this applies when further treatment is needed."
+  },
+  {
+   "id": "eano-glioma-2021#15",
+   "topics": [
+    "seizure",
+    "epilepsy",
+    "anticonvulsant",
+    "surgery"
+   ],
+   "text": "Patients who have had epileptic seizures should receive anticonvulsant medicine before surgery."
+  },
+  {
+   "id": "eano-glioma-2021#16",
+   "topics": [
+    "corticosteroid",
+    "steroid",
+    "edema",
+    "caution"
+   ],
+   "text": "Steroids should not be given for edema that causes no or minimal symptoms, and should be tapered as soon as possible. Steroid use was linked to shorter survival in three large glioblastoma cohorts."
+  },
+  {
+   "id": "eano-glioma-2021#17",
+   "topics": [
+    "temozolomide",
+    "chemotherapy",
+    "blood",
+    "liver",
+    "kidney",
+    "monitoring"
+   ],
+   "text": "Normal blood, liver and kidney tests and exclusion of major heart or lung disease or infection are required before and during most medicines for glioma. The main dose-limiting side effect of temozolomide is bone marrow suppression, notably low platelets."
+  },
+  {
+   "id": "eano-glioma-2021#18",
+   "topics": [
+    "follow-up",
+    "mri",
+    "monitoring",
+    "interval",
+    "progression"
+   ],
+   "text": "After treatment ends, MRI every 2 to 6 months at first is common practice, depending on the tumor type. If progression is suspected, a control MRI within 4 to 8 weeks might be reasonable to confirm it."
+  },
+  {
+   "id": "eano-glioma-2021#19",
+   "topics": [
+    "palliative",
+    "supportive",
+    "performance",
+    "karnofsky",
+    "referral"
+   ],
+   "text": "A focus on supportive and palliative care is appropriate for glioblastoma patients with large or multifocal tumors and a low Karnofsky score. All glioma patients should be offered counselling and palliative care expertise."
+  }
+ ]
+}

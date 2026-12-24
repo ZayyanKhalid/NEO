@@ -1,0 +1,26 @@
+{
+ "id": "eano-meningioma-2021",
+ "title": "EANO guideline on the diagnosis and management of meningiomas",
+ "organisation": "Goldbrunner R et al., Neuro-Oncology",
+ "year": 2021,
+ "url": "https://doi.org/10.1093/neuonc/noab150",
+ "kind": "guideline",
+ "read_level": "abstract",
+ "license": "abstract only",
+ "status": "current",
+ "superseded_by": null,
+ "region": "international",
+ "verified_on": "2026-12-23",
+ "chunks": [
+  {
+   "id": "eano-meningioma-2021#1",
+   "topics": [
+    "meningioma",
+    "diagnosis",
+    "mri",
+    "biopsy"
+   ],
+   "text": "A provisional diagnosis of meningioma is usually made on MRI. A definite diagnosis needs tissue. Many patients without symptoms can be managed by watching and repeating scans."
+  }
+ ]
+}

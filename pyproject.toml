@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 220
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["B008", "S101", "S311", "E501", "S603", "S607", "E402"]
+[tool.ruff.lint.isort]
+known-first-party = ["agents", "api", "app", "clinical_rag", "imaging", "inference", "reconstruction", "reporting", "security", "segmentation", "ml"]
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend", "."]
+markers = ["slow: runs the real models"]

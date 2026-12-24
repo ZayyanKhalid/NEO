@@ -1,0 +1,97 @@
+{
+ "pictures_with_skull": {
+  "patients": 46,
+  "pictures": 575,
+  "dice_mean_by_patient": 0.679,
+  "dice_median": 0.751,
+  "tumor_touched": "534 of 575",
+  "nothing_marked": 11,
+  "false_areas_per_picture": 0.16
+ },
+ "pictures_with_skull_glioma": {
+  "patients": 18,
+  "pictures": 316,
+  "dice_mean_by_patient": 0.527,
+  "dice_median": 0.67,
+  "tumor_touched": "286 of 316",
+  "nothing_marked": 4,
+  "false_areas_per_picture": 0.22
+ },
+ "pictures_with_skull_meningioma": {
+  "patients": 16,
+  "pictures": 85,
+  "dice_mean_by_patient": 0.811,
+  "dice_median": 0.909,
+  "tumor_touched": "83 of 85",
+  "nothing_marked": 2,
+  "false_areas_per_picture": 0.02
+ },
+ "pictures_with_skull_pituitary": {
+  "patients": 12,
+  "pictures": 174,
+  "dice_mean_by_patient": 0.733,
+  "dice_median": 0.788,
+  "tumor_touched": "165 of 174",
+  "nothing_marked": 5,
+  "false_areas_per_picture": 0.11
+ },
+ "skull_removed_T1CE": {
+  "patients": 45,
+  "pictures": 71,
+  "dice_mean_by_patient": 0.44,
+  "dice_median": 0.469,
+  "tumor_touched": "58 of 71",
+  "nothing_marked": 10,
+  "false_areas_per_picture": 0.27
+ },
+ "skull_removed_FLAIR": {
+  "patients": 47,
+  "pictures": 78,
+  "dice_mean_by_patient": 0.647,
+  "dice_median": 0.859,
+  "tumor_touched": "66 of 78",
+  "nothing_marked": 7,
+  "false_areas_per_picture": 0.15
+ },
+ "skull_removed_T2": {
+  "patients": 49,
+  "pictures": 81,
+  "dice_mean_by_patient": 0.57,
+  "dice_median": 0.775,
+  "tumor_touched": "69 of 81",
+  "nothing_marked": 3,
+  "false_areas_per_picture": 0.6
+ },
+ "skull_removed_T1": {
+  "patients": 44,
+  "pictures": 70,
+  "dice_mean_by_patient": 0.227,
+  "dice_median": 0.122,
+  "tumor_touched": "45 of 70",
+  "nothing_marked": 10,
+  "false_areas_per_picture": 0.51
+ },
+ "no_tumor_with_skull": {
+  "pictures": 152,
+  "wrongly_marked": "36 of 152"
+ },
+ "no_tumor_skull_removed": {
+  "pictures": 60,
+  "wrongly_marked": "39 of 60"
+ },
+ "warning_on_test_pictures": "15 of 1087",
+ "warning_on_pictures_that_are_not_brains": "7 of 18",
+ "not_noticed": [
+  "astronaut",
+  "camera",
+  "coffee",
+  "coins",
+  "brick",
+  "chelsea",
+  "page",
+  "rocket",
+  "hubble_deep_field",
+  "immunohistochemistry",
+  "retina"
+ ]
+}

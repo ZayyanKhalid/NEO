@@ -1,0 +1,55 @@
+# NOT TESTED in the environment where this project was built, because Docker was not available there.
+x-backend: &backend
+  build: { context: ., dockerfile: infrastructure/backend.Dockerfile }
+  image: neo-backend
+  restart: unless-stopped
+  environment: &env
+    NEO_ENV: production
+    NEO_MASTER_KEY: ${NEO_MASTER_KEY:?Set NEO_MASTER_KEY in .env}
+    NEO_DATABASE_URL: postgresql+psycopg://neurotumor:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db/neurotumor
+    NEO_ALLOWED_HOSTS: '["${SITE_ADDRESS:-localhost}","backend","127.0.0.1"]'
+    NEO_EMBEDDED_WORKER: "false"
+  volumes: [files:/data]
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: neurotumor, POSTGRES_DB: neurotumor, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U neurotumor"], interval: 5s, retries: 20 }
+  migrate:
+    <<: *backend
+    restart: "no"
+    working_dir: /srv
+    command: python -m alembic -c database/alembic.ini upgrade head
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck: { disable: true }
+  backend:
+    <<: *backend
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  worker:
+    <<: *backend
+    command: python -m app.worker
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck: { disable: true }
+  frontend:
+    build: { context: ., dockerfile: infrastructure/frontend.Dockerfile }
+    image: neo-frontend
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [backend]
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment: { SITE_ADDRESS: "${SITE_ADDRESS:-localhost}" }
+    ports: ["80:80", "443:443"]
+    volumes: ["./infrastructure/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: [backend, frontend]
+
+volumes: { db: {}, files: {}, caddy: {} }

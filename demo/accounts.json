@@ -1,0 +1,11 @@
+{
+  "_note": "Fictional accounts for local demonstration only. demo/seed.py refuses to run when NEO_ENV=production.",
+  "organizations": [{"name": "Demo Teaching Hospital", "low_bandwidth": false}, {"name": "Demo Rural Clinic", "low_bandwidth": true}],
+  "users": [
+    {"email": "doctor@demo.example.com", "name": "Dr Demo Clinician", "role": "clinician", "org": 0, "password": "Demo-Clinician-2026"},
+    {"email": "tech@demo.example.com", "name": "Demo Technician", "role": "technician", "org": 0, "password": "Demo-Technician-2026"},
+    {"email": "admin@demo.example.com", "name": "Demo Administrator", "role": "admin", "org": 0, "password": "Demo-Administrator-2026"},
+    {"email": "patient@demo.example.com", "name": "Demo Patient", "role": "patient", "org": 0, "password": "Demo-Patient-2026"},
+    {"email": "rural@demo.example.com", "name": "Dr Demo Rural", "role": "clinician", "org": 1, "password": "Demo-Rural-Clinic-2026"}
+  ]
+}

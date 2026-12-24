@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fictional demo accounts. demo/seed.py refuses to run in production."
+paths = ['''demo/accounts\.json''']

@@ -1,0 +1,10 @@
+{
+ "arch": "attn_res_unet3d",
+ "seed": 22,
+ "steps": 1600,
+ "batch": 4,
+ "lr": 0.003,
+ "workers": 3,
+ "val_cases": 20,
+ "validate_every": 200
+}

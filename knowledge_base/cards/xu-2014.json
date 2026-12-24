@@ -1,0 +1,28 @@
+{
+ "id": "xu-2014",
+ "title": "Can diffusion-weighted imaging be used to differentiate brain abscess from other ring-enhancing brain lesions? A meta-analysis",
+ "organisation": "Xu XX et al., Clin Radiol",
+ "year": 2014,
+ "url": "https://doi.org/10.1016/j.crad.2014.04.012",
+ "kind": "review",
+ "read_level": "abstract",
+ "license": "abstract only",
+ "status": "current",
+ "superseded_by": null,
+ "region": "international",
+ "verified_on": "2026-12-23",
+ "chunks": [
+  {
+   "id": "xu-2014#1",
+   "topics": [
+    "abscess",
+    "dwi",
+    "diffusion",
+    "differential",
+    "ring-enhancing",
+    "tumor"
+   ],
+   "text": "Pooling 11 studies, diffusion-weighted MRI told brain abscess from other cystic brain lesions with a sensitivity of 0.95 and a specificity of 0.94."
+  }
+ ]
+}

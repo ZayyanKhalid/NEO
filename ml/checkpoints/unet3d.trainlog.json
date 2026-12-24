@@ -1,0 +1,90 @@
+{
+ "config": {
+  "arch": "unet3d",
+  "seed": 21,
+  "steps": 2000,
+  "batch": 4,
+  "lr": 0.003,
+  "workers": 3,
+  "val_cases": 20,
+  "validate_every": 250
+ },
+ "device": "mps",
+ "seconds": 2509,
+ "train_scans": 258,
+ "best_val_mean_dice": 0.7802,
+ "log": [
+  {
+   "step": 250,
+   "loss": 1.1777,
+   "val_dice": {
+    "whole": 0.66,
+    "core": 0.536,
+    "enhancing": 0.482
+   }
+  },
+  {
+   "step": 500,
+   "loss": 0.6749,
+   "val_dice": {
+    "whole": 0.682,
+    "core": 0.617,
+    "enhancing": 0.551
+   }
+  },
+  {
+   "step": 750,
+   "loss": 0.5334,
+   "val_dice": {
+    "whole": 0.708,
+    "core": 0.667,
+    "enhancing": 0.689
+   }
+  },
+  {
+   "step": 1000,
+   "loss": 0.4993,
+   "val_dice": {
+    "whole": 0.756,
+    "core": 0.717,
+    "enhancing": 0.736
+   }
+  },
+  {
+   "step": 1250,
+   "loss": 0.4536,
+   "val_dice": {
+    "whole": 0.734,
+    "core": 0.647,
+    "enhancing": 0.671
+   }
+  },
+  {
+   "step": 1500,
+   "loss": 0.4224,
+   "val_dice": {
+    "whole": 0.811,
+    "core": 0.75,
+    "enhancing": 0.757
+   }
+  },
+  {
+   "step": 1750,
+   "loss": 0.4497,
+   "val_dice": {
+    "whole": 0.824,
+    "core": 0.752,
+    "enhancing": 0.764
+   }
+  },
+  {
+   "step": 2000,
+   "loss": 0.4714,
+   "val_dice": {
+    "whole": 0.829,
+    "core": 0.742,
+    "enhancing": 0.762
+   }
+  }
+ ]
+}
