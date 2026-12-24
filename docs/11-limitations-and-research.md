@@ -1,5 +1,24 @@
 # Known limitations and research roadmap
 
+## Status of each part
+
+| Part | Status |
+|---|---|
+| Upload, identifier removal, quality checks | Live |
+| Tumour outline, spread, second opinion, attention map | Live inference on MRI. **Our main model was trained on real gliomas from one public dataset only.** The second opinion is a published pretrained nnU-Net, not trained by us |
+| Five findings: enhancement, dark centre, swelling, both sides of the midline, separate areas | Measured on the outline with fixed rules, changed by the doctor where wrong |
+| 3D model | Built from the uploaded scan and the outline |
+| Coordinator, 16 agents, early stops, audit log | Live |
+| Wording of the draft | Fixed sentences filled with the measurements. Optional: a language model on the same computer words it, and its text is thrown away if a fact is changed. The model is not included here. See [Deployment](10-deployment.md) |
+| Finished analyses in DEMO-001 and DEMO-006 | Prepared in advance with the same workflow, and labelled so |
+| Guidance | 10 source cards we wrote from named papers, with links. Not the full guidelines |
+| Other possible causes | Fixed rules with sources. No probabilities |
+| Demo patients | Fictional details on public research scans, plus one computer-generated scan without a tumour |
+| Urdu and Roman Urdu text | Fixed templates. **Not yet checked by a clinician who speaks the language** |
+| Single PNG or JPEG picture | **Experimental.** Live outline by a third network trained on public pictures. It wrongly marks about 1 in 4 pictures without a tumour. No size, volume, 3D view or five findings, because a picture has no scale |
+| CT, meningiomas, metastases | Planned for later. NEO reads brain MRI only |
+| Email, hospital systems (DICOMweb, FHIR), federated learning | Not built |
+
 ## Limitations
 **Clinical**
 - The networks learned from gliomas in one public dataset. They were tested on other patients from the same dataset. On 36 scans from a hospital in Bern they were compared with software outlines, not with experts.
