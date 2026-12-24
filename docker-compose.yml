@@ -1,4 +1,4 @@
-# NOT TESTED in the environment where this project was built, because Docker was not available there.
+# The Docker stack with PostgreSQL builds, starts and answers in the automatic tests on GitHub (24 December 2026). No scan was analysed there.
 x-backend: &backend
   build: { context: ., dockerfile: infrastructure/backend.Dockerfile }
   image: neo-backend

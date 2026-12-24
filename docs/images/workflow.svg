@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 444" role="img" aria-labelledby="t" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">NEO workflow: upload, six steps automated by agents under a coordinator, doctor review, then follow-up</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10243a"/></marker></defs>
+<rect width="1000" height="444" rx="14" fill="#ffffff"/>
+<rect x="172" y="24" width="592" height="306" rx="16" fill="#e6f4f1" stroke="#0f766e" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="192" y="44" width="552" height="56" rx="10" fill="#10243a"/>
+<text x="468.0" y="79.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">Coordinator: plans, checks each result, plans again</text>
+<rect x="192" y="124" width="160" height="72" rx="10" fill="#0f766e"/>
+<text x="272.0" y="167.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">1. Protect</text>
+<rect x="388" y="124" width="160" height="72" rx="10" fill="#0f766e"/>
+<text x="468.0" y="167.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">2. Prepare</text>
+<rect x="584" y="124" width="160" height="72" rx="10" fill="#0f766e"/>
+<text x="664.0" y="155.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">3. Detect</text>
+<text x="664.0" y="179.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">and outline</text>
+<rect x="192" y="240" width="160" height="72" rx="10" fill="#0f766e"/>
+<text x="272.0" y="271.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">4. Rebuild</text>
+<text x="272.0" y="295.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">in 3D</text>
+<rect x="388" y="240" width="160" height="72" rx="10" fill="#0f766e"/>
+<text x="468.0" y="271.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">5. Find</text>
+<text x="468.0" y="295.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">evidence</text>
+<rect x="584" y="240" width="160" height="72" rx="10" fill="#0f766e"/>
+<text x="664.0" y="271.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">6. Check</text>
+<text x="664.0" y="295.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">and draft</text>
+<rect x="16" y="124" width="120" height="72" rx="10" fill="#ffffff" stroke="#10243a" stroke-width="2"/>
+<text x="76.0" y="155.0" text-anchor="middle" font-size="20" font-weight="600" fill="#10243a">Upload</text>
+<text x="76.0" y="179.0" text-anchor="middle" font-size="20" font-weight="600" fill="#10243a">scan</text>
+<rect x="804" y="240" width="180" height="72" rx="10" fill="#f59e0b"/>
+<text x="894.0" y="283.0" text-anchor="middle" font-size="20" font-weight="600" fill="#111827">7. Doctor review</text>
+<rect x="804" y="352" width="180" height="72" rx="10" fill="#0f766e"/>
+<text x="894.0" y="395.0" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">8. Follow-up</text>
+<path d="M136 160H184" fill="none" stroke="#10243a" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M352 160H380" fill="none" stroke="#10243a" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M548 160H576" fill="none" stroke="#10243a" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M664 196V218H272V232" fill="none" stroke="#10243a" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M352 276H380" fill="none" stroke="#10243a" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M548 276H576" fill="none" stroke="#10243a" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M744 276H796" fill="none" stroke="#10243a" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M894 312V344" fill="none" stroke="#10243a" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="192" y="376" width="22" height="22" rx="5" fill="#0f766e"/><text x="224" y="394" font-size="19" fill="#10243a">Automated by agents</text>
+<rect x="440" y="376" width="22" height="22" rx="5" fill="#f59e0b"/><text x="472" y="394" font-size="19" fill="#10243a">Doctor decides</text>
+</svg>

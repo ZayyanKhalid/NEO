@@ -2,6 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
+const slow = process.env.CI ? 4 : 1; // GitHub's computers have no graphics chip
+
 const users: { email: string; password: string }[] = JSON.parse(readFileSync("../demo/accounts.json", "utf8")).users;
 async function login(page: Page, who: string) {
   const u = users.find((x) => x.email.startsWith(who))!;
@@ -18,8 +20,8 @@ async function clean(page: Page, name: string) {
 
 /** Opens the final screen. An early stop is allowed only where the test says so. */
 async function finalReview(page: Page) {
-  await page.getByRole("link", { name: "Open the final review" }).click({ timeout: 110_000 });
-  await expect(page.getByRole("region", { name: "Draft report" })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("link", { name: "Open the final review" }).click({ timeout: 110_000 * slow });
+  await expect(page.getByRole("region", { name: "Draft report" })).toBeVisible({ timeout: 30_000 * slow });
 }
 const painted = (page: Page, name: string, test: (r: number, g: number, b: number) => boolean) => () => page.getByRole("group", { name, exact: true }).locator("canvas").first().evaluate((c: HTMLCanvasElement, src) => {
   if (!c.width || !c.height) return 0; // not drawn yet, so ask again
@@ -47,7 +49,7 @@ test("one review: upload to approved report, then the next scan is compared", as
     await page.getByLabel("Scan files").setInputFiles(file);
     await page.getByLabel("Scan date").fill(date);
     await page.getByRole("button", { name: "Upload and check" }).click();
-    await expect(page.getByText("The original file was not kept")).toBeVisible({ timeout: 90_000 });
+    await expect(page.getByText("The original file was not kept")).toBeVisible({ timeout: 90_000 * slow });
     if (dicom) await expect(page.getByText(/identifying fields were removed/)).toBeVisible();
     await page.getByRole("button", { name: "Start analysis" }).click();
     await finalReview(page);
@@ -66,13 +68,13 @@ test("one review: upload to approved report, then the next scan is compared", as
       const signs = page.getByRole("region", { name: "AI tumour findings" });
       await signs.getByLabel("Swelling around the tumour, Your answer").selectOption("no");
       await decision.getByRole("button", { name: "Update the draft" }).click();
-      await expect(page.getByText(/, version 2$/)).toBeVisible({ timeout: 60_000 });
+      await expect(page.getByText(/, version 2$/)).toBeVisible({ timeout: 60_000 * slow });
       await expect(signs.getByLabel("Swelling around the tumour, Your answer")).toHaveValue("no");
     }
     await page.getByLabel("Your comments (optional)").fill("Discuss at the tumour board.");
     await decision.getByLabel(/I checked the scan/).check();
     await approve.click();
-    await page.getByRole("link", { name: "Open the report" }).click({ timeout: 60_000 });
+    await page.getByRole("link", { name: "Open the report" }).click({ timeout: 60_000 * slow });
     await expect(page.getByText(/Approved by a doctor/)).toBeVisible();
     await expect(page.getByText("Discuss at the tumour board.")).toBeVisible();
     if (dicom) await expect(page.getByRole("row", { name: /Swelling around the tumour .* Changed to absent/ })).toBeVisible();
@@ -103,7 +105,7 @@ test("the outline can be redrawn on the final screen", async ({ page }) => {
   const blue = painted(page, "Axial slice", (r, g, b) => b > r + 40);
   await expect.poll(blue).toBeGreaterThan(50); // the enhancing part is really drawn
   await page.getByRole("combobox", { name: "Series" }).selectOption({ label: "FLAIR" }); // same grid, so the overlay stays
-  await expect.poll(blue, { timeout: 30_000 }).toBeGreaterThan(50);
+  await expect.poll(blue, { timeout: 30_000 * slow }).toBeGreaterThan(50);
   await clean(page, "final review");
   const areas = page.getByRole("region", { name: "Measurements" }), first = areas.getByText(/ mL$/).first(), before = await first.innerText();
   await page.getByRole("button", { name: "Paint tumour" }).click();
@@ -114,13 +116,13 @@ test("the outline can be redrawn on the final screen", async ({ page }) => {
   await page.mouse.up();
   await expect(page.getByText("Save or discard your changes to the outline first.")).toBeVisible();
   await page.getByRole("button", { name: "Save the outline" }).click();
-  await expect(page.getByText(/, version 2$/)).toBeVisible({ timeout: 90_000 });
+  await expect(page.getByText(/, version 2$/)).toBeVisible({ timeout: 90_000 * slow });
   await expect(page.getByText(/Outline v2: corrected by a doctor/)).toBeVisible();
   expect(await areas.getByText(/ mL$/).allInnerTexts()).not.toEqual([before]);
   await page.getByRole("region", { name: "Your decision" }).getByRole("button", { name: "Reject" }).click();
   await page.getByLabel("Reason for rejecting the report").fill("Browser test");
   await page.getByRole("button", { name: "Reject the report" }).click();
-  await expect(page.getByRole("region", { name: "Your decision" })).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.getByRole("region", { name: "Your decision" })).toHaveCount(0, { timeout: 30_000 * slow });
 });
 
 test("a single PNG picture is outlined and reviewed without a size", async ({ page }) => {
@@ -134,7 +136,7 @@ test("a single PNG picture is outlined and reviewed without a size", async ({ pa
   await page.getByLabel("Scan files").setInputFiles("../data/demo_scans/demo-picture.png");
   await page.getByLabel("Scan date").fill("2026-12-14");
   await page.getByRole("button", { name: "Upload and check" }).click();
-  await expect(page.getByText(/no size in millimetres/)).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(/no size in millimetres/)).toBeVisible({ timeout: 60_000 * slow });
   await page.getByRole("button", { name: "Start analysis" }).click();
   await finalReview(page); // the demo picture holds no text, so there is no privacy stop
   await expect(page.getByText("Unknown, a picture has no scale").first()).toBeVisible();
@@ -143,7 +145,7 @@ test("a single PNG picture is outlined and reviewed without a size", async ({ pa
   await clean(page, "final review of a picture");
   await page.getByLabel("I checked the scan, the outline and this report.").check();
   await page.getByRole("button", { name: "Approve report" }).click();
-  await expect(page.getByRole("region", { name: "Your decision" })).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.getByRole("region", { name: "Your decision" })).toHaveCount(0, { timeout: 30_000 * slow });
 });
 
 test("a scan the AI cannot read stops early and says why", async ({ page }) => {
@@ -151,7 +153,7 @@ test("a scan the AI cannot read stops early and says why", async ({ page }) => {
   await page.goto("/cases");
   await page.getByRole("link", { name: "DEMO-003" }).click();
   await page.getByRole("button", { name: "Analyse" }).click();
-  await expect(page.getByText("Stopped early: the scan is poor or incomplete")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText("Stopped early: the scan is poor or incomplete")).toBeVisible({ timeout: 60_000 * slow });
   await expect(page.getByText("What the coordinator decided")).toBeVisible();
   await expect(page.getByRole("button", { name: "Go on" })).toBeDisabled();
   await clean(page, "early stop");

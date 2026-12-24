@@ -1,6 +1,6 @@
 # Deployment
 
-> The Docker files have **not been run**, because Docker was not available on the build machine. CI builds and starts them, so check that job first. Nothing is deployed publicly.
+> The Docker stack with PostgreSQL builds, starts and answers in the automatic tests on GitHub (24 December 2026). No scan was analysed there. Nothing is deployed publicly.
 
 ## One server with Docker
 1. Copy `.env.example` to `.env`. Set `NEO_MASTER_KEY`, `POSTGRES_PASSWORD` and `SITE_ADDRESS`. The file shows how to make a key.

@@ -26,7 +26,7 @@ Status: ✅ built and tested here, 🟡 built with a stated limit, ⬜ not built
 3. ✅ Install and test a language model on the same computer.
 4. ⬜ Read the full Pakistan consensus guideline on high-grade glioma and add its recommendations.
 5. ⬜ Ask a professional medical translator to review the Urdu and Roman Urdu.
-6. ⬜ Run the Docker and PostgreSQL stack, then fix what breaks.
+6. Docker and PostgreSQL: ✅ the stack builds and starts in the automatic tests. ⬜ Run full analyses on it.
 7. ⬜ Connect an email service. Development writes messages to `data/outbox`.
 8. ⬜ Replace the simple brain outline with a validated skull-stripping model.
 9. ⬜ Add face removal for head scans.

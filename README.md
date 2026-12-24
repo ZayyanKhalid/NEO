@@ -40,14 +40,7 @@ Behind these seven roles, the coordinator directs 16 specialist agents. Each one
 
 ## How it works
 
-```mermaid
-flowchart LR
-    U([Upload scan]) --> P[Protect] --> Q[Prepare] --> D[Detect and<br/>outline] --> R[Rebuild<br/>in 3D] --> E[Find<br/>evidence] --> C[Check and<br/>draft] --> V{{Doctor<br/>review}} --> F[Follow-up]
-    classDef agent fill:#0f766e,stroke:#0f766e,color:#ffffff
-    classDef doctor fill:#f59e0b,stroke:#b45309,color:#111827
-    class P,Q,D,R,E,C,F agent
-    class V doctor
-```
+![Workflow: upload a scan, six steps automated by agents under the coordinator, then the doctor reviews, then follow-up](docs/images/workflow.svg)
 
 The agents (teal) automate the workflow, and the doctor (amber) decides. After each step the coordinator looks at the result and plans again. If the two imaging models disagree, it asks for a second look.
 

@@ -76,7 +76,8 @@ Overlap (Dice) of the main 3D network with the reference outline. Full tables an
 
 ## Not tested
 - Hospital scans against expert outlines, scans of healthy people or of other diseases, or any doctor's use of the software.
-- Docker, PostgreSQL, the CI pipeline, NVIDIA GPUs, Windows, and browsers other than Chromium.
+- NVIDIA GPUs, Windows, and browsers other than Chromium.
+- Analyses on Docker with PostgreSQL. The Docker stack with PostgreSQL builds, starts and answers in the automatic tests on GitHub (24 December 2026). No scan was analysed there.
 - Many users at once, very large studies, or long-term running.
 - An independent security test.
 - Accessibility with real assistive technology. Automated checks find only some problems.

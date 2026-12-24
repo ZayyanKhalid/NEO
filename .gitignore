@@ -13,7 +13,7 @@ playwright-report/
 *.dcm
 *.nii
 *.nii.gz
-!demo/scans/*.nii.gz
+!demo/scans/**/*.nii.gz
 .DS_Store
 .ruff_cache/
 .pytest_cache/

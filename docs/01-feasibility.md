@@ -15,7 +15,7 @@
 | Federated learning, PACS, hospital records | Later | Need partner hospitals |
 
 ## Limits of the build machine
-The project was built on an Apple M4 laptop with 16 GB of memory, so the networks are small. Docker and PostgreSQL were not available, so the app runs on SQLite there. The container and PostgreSQL files are written but **have not been run**.
+The project was built on an Apple M4 laptop with 16 GB of memory, so the networks are small. Docker and PostgreSQL were not available, so the app runs on SQLite there. The Docker stack with PostgreSQL builds and starts in the automatic tests on GitHub.
 
 ## Main risks
 1. **Clinical.** A clinician may trust an outline that marks an abscess or a normal vessel as tumour. The app repeats this limit, requires a decision on every marked area, and gives no probability of disease.

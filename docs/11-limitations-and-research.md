@@ -42,7 +42,7 @@
 - No professional translator has reviewed the Urdu or Roman Urdu.
 
 **Technical**
-- Docker, PostgreSQL, NVIDIA GPUs and Windows were not tested.
+- NVIDIA GPUs and Windows were not tested. The Docker stack with PostgreSQL builds, starts and answers in the automatic tests on GitHub (24 December 2026). No scan was analysed there.
 - No CT model, face removal, DICOMweb, FHIR or federated learning.
 - No email service. Rate limits and workflow checkpoints live on one machine.
 - Text inside images may be missed.
