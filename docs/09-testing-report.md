@@ -9,7 +9,7 @@ Tested on 24 to 26 December 2026, on one Apple M4 laptop (16 GB, macOS, Python 3
 | Imaging, 3D and registration | 32 passed |
 | Security and privacy | 26 passed |
 | Five findings | 13 passed |
-| Coordinator, agents, guidance and reports | 63 passed |
+| Coordinator, agents, guidance and reports | 64 passed |
 | Trained networks | 26 passed |
 | Receiving scans and doctor feedback | 10 passed |
 | Browser tests on the production build | 10 passed |

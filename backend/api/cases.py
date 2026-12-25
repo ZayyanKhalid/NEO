@@ -30,7 +30,8 @@ def dashboard(u: User = Depends(need("case.read")), db: S = Depends(get_db)):
     return {"cases": cnt(PatientCase, PatientCase.archived_at.is_(None)), "running": cnt(Job, Job.status.in_(["queued", "running"])), "awaiting_review": cnt(Job, Job.status == "awaiting_review"),
             "approved_reports": cnt(Report, Report.status == "approved"), "failed": cnt(Job, Job.status == "failed"), "analyses_per_day": week,
             "median_minutes_to_sign_off": round(sorted(done)[len(done) // 2] / 60, 1) if len(done) >= 5 else None,
-            "queue": [{**case_row(db, db.get(PatientCase, j.case_id)), "study_id": j.study_id, "waiting_since": iso(j.updated_at)}
+            "queue": [{**case_row(db, db.get(PatientCase, j.case_id)), "study_id": j.study_id, "study_date": db.get(Study, j.study_id).study_date, "waiting_since": iso(j.updated_at),
+                       "job": {"id": j.id, "status": j.status, "gate": (j.pending or {}).get("kind")}}  # this analysis, not the newest one of the case
                       for j in db.scalars(select(Job).where(Job.org_id == u.org_id, Job.status == "awaiting_review").order_by(Job.updated_at).limit(8))],
             "notifications": [note_row(n) for n in db.scalars(select(Notification).where(Notification.org_id == u.org_id, Notification.done.is_(False)).order_by(Notification.created_at.desc()).limit(10))],
             "activity": [{"at": a.at + "Z", "action": a.action, "actor": names.get(a.actor, "NEO workflow"), "case_id": a.case_id, "case": pseud.get(a.case_id)} for a in act]}

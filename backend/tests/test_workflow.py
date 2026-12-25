@@ -2,12 +2,13 @@
 import gzip
 import io
 import re
+from datetime import datetime
 
 import numpy as np
 import pytest
 from conftest import analyse, approve, correct, drain, go_on, new_case, nii, upload
 from PIL import Image
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from agents import clinical, nodes, safety
 from agents import coordinator as co
@@ -259,6 +260,21 @@ def test_rejecting_the_report_ends_the_workflow(doc, ready):
     drain()
     j = doc("GET", f"/jobs/{j['id']}")
     assert j["status"] == "stopped" and "education" not in ran(j)
+
+
+def test_two_scans_of_one_case_wait_side_by_side(doc, scans, stub_models):
+    cid = new_case(doc)
+    stub_models["agreement"] = .3
+    a = analyse(doc, upload(doc, cid, [nii(scans["base"])], date="2026-05-01")["id"])
+    stub_models["agreement"] = .9
+    b = analyse(doc, upload(doc, cid, [nii(scans["base"])], date="2026-06-01")["id"])
+    assert (a["gate"], b["gate"]) == ("results_conflict", "final_review")
+    with Session() as db:  # the dashboard shows the eight oldest, so put these first
+        for j in (a, b):
+            db.execute(update(m.Job).where(m.Job.id == j["id"]).values(updated_at=datetime(2026, 1, 1)))
+        db.commit()
+    got = {x["study_date"]: x["job"] for x in doc("GET", "/dashboard")["queue"] if x["id"] == cid}
+    assert {d: (x["id"], x["gate"]) for d, x in got.items()} == {"2026-05-01": (a["id"], a["gate"]), "2026-06-01": (b["id"], b["gate"])}
 
 
 def test_stop_needs_a_reason(doc, ready):

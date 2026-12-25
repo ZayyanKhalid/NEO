@@ -11,7 +11,7 @@ import type { CaseRow, Note } from "@/lib/types";
 
 type Dash = {
   cases: number; running: number; awaiting_review: number; approved_reports: number; failed: number; analyses_per_day: number[]; median_minutes_to_sign_off: number | null;
-  queue: (CaseRow & { study_id: string; waiting_since: string })[]; notifications: Note[]; activity: { at: string; action: string; actor: string; case_id: string; case: string | null }[];
+  queue: (CaseRow & { study_id: string; study_date?: string; waiting_since: string })[]; notifications: Note[]; activity: { at: string; action: string; actor: string; case_id: string; case: string | null }[];
 };
 
 export default function Dashboard() {
@@ -32,8 +32,8 @@ export default function Dashboard() {
         <div className="space-y-5">
           <Panel title={`Waiting for a doctor (${d.awaiting_review})`} pad={false}>
             {d.queue.length ? <ul className="divide-y divide-line">{d.queue.map((c) => (
-              <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-                <div><p className="font-medium"><Link href={`/cases/${c.id}`} className="num hover:underline">{c.pseudonym}</Link></p><p className="text-sm text-dim">{GATE[c.job?.gate ?? ""] ?? "Needs a decision"}, waiting since {when(c.waiting_since)}</p></div>
+              <li key={c.study_id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                <div><p className="font-medium"><Link href={`/cases/${c.id}`} className="num hover:underline">{c.pseudonym}</Link></p><p className="text-sm text-dim">{GATE[c.job?.gate ?? ""] ?? "Needs a decision"}{c.study_date && `, scan of ${c.study_date}`}, waiting since {when(c.waiting_since)}</p></div>
                 <LinkButton small kind="secondary" href={gateHref(c.job!, c.study_id)}>Open</LinkButton>
               </li>))}</ul> : <div className="px-4"><Empty>Nothing is waiting. Analyses appear here when they need a decision.</Empty></div>}
           </Panel>
