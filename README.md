@@ -73,7 +73,6 @@ NEO is designed to support **SDG 3** (good health), **SDG 9** (innovation and in
 | Agentic AI | LangGraph |
 | Imaging AI | PyTorch, our own trained 3D U-Net, nnU-Net as a second opinion |
 | Explainability | Agreement between models, heatmaps |
-| 3D and scan viewer | Our own scan viewer, three.js |
 | Evidence and drafting | RAG over an approved library, Qwen3-4B running locally (optional) |
 | Scan processing | DICOM, SimpleITK for lining up follow-up scans |
 | Backend | Python, FastAPI, SQLite |
