@@ -127,7 +127,7 @@ class Study(Base, Stamp):
     study_date: Mapped[str] = mapped_column(String(10))
     modality: Mapped[str] = mapped_column(String(8))  # MR | CT
     label: Mapped[str] = mapped_column(String(120), default="")
-    provenance: Mapped[str] = mapped_column(String(32), default="uploaded")  # uploaded | public_demo | public_demo_lumiere | synthetic_demo
+    provenance: Mapped[str] = mapped_column(String(32), default="uploaded")  # uploaded | received | simulated_mri | public_demo | public_demo_lumiere | synthetic_demo
     status: Mapped[str] = mapped_column(String(24), default="validated")
     privacy: Mapped[dict] = mapped_column(JSON, default=dict)
     quality: Mapped[dict] = mapped_column(JSON, default=dict)
@@ -305,6 +305,20 @@ class ReportApproval(Base, Stamp):
     content_sha256: Mapped[str] = mapped_column(String(64))
 
 
+class Feedback(Base, Stamp):
+    """What the doctor thought of the AI's outline. One answer per analysis."""
+    __tablename__ = "review_feedback"
+    id: Mapped[str] = pk()
+    org_id: Mapped[str] = fk("organizations")
+    case_id: Mapped[str] = fk("patient_cases")
+    job_id: Mapped[str] = fk("analysis_jobs", unique=True)
+    report_id: Mapped[str] = fk("medical_reports")
+    user_id: Mapped[str] = mapped_column(String(32))
+    rating: Mapped[str] = mapped_column(String(16))  # good | small_fixes | wrong
+    detail: Mapped[dict] = mapped_column(EncryptedJSON, default=dict)  # reasons, comment
+    overlap: Mapped[float | None] = mapped_column(Float)  # Dice of the AI's outline and the approved one. Empty when there is nothing to compare
+
+
 class ReportShare(Base, Stamp):
     __tablename__ = "report_shares"
     id: Mapped[str] = pk()
@@ -328,7 +342,7 @@ class Notification(Base, Stamp):
     id: Mapped[str] = pk()
     org_id: Mapped[str] = fk("organizations")
     case_id: Mapped[str | None] = mapped_column(String(32), index=True)
-    kind: Mapped[str] = mapped_column(String(24))  # review_needed | urgent | reminder
+    kind: Mapped[str] = mapped_column(String(24))  # review_needed | urgent | reminder | scan_received | scan_refused
     text: Mapped[str] = mapped_column(String(300))
     due_date: Mapped[str | None] = mapped_column(String(10))
     done: Mapped[bool] = mapped_column(Boolean, default=False)

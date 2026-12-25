@@ -18,6 +18,8 @@ Copyright (C) 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montrea
 McGill allows anyone to use, copy, modify and distribute it without fee, as long as this copyright notice stays with every copy. It comes with no warranty. See the [McGill page](https://www.mcgill.ca/bic/icbm152-152-nonlinear-atlases-version-2009).
 The nilearn package, which supplies the file, lists the licence as unknown. Confirm the terms before commercial use.
 
+**pynetdicom.** Receives scans over DICOM. By the pynetdicom contributors, MIT licence. Installed from PyPI, not included here.
+
 **Clinical sources.** `knowledge_base/cards/` holds short paraphrased statements with links. Each card names its publisher and licence.
 
 **Fonts.** IBM Plex and Noto Nastaliq Urdu, SIL Open Font License 1.1.

@@ -13,10 +13,13 @@ The live reference is at `/api/docs` on a running server, and the schema is at `
 | Imaging | `/uploads`, `/uploads/{id}/{file}/{part}`, `…/complete`, `/studies/{id}`, `…/volume`, `…/mask`, `…/overlay/{kind}`, `…/segmentation`, `…/annotations`, `…/mesh`, `…/seg.nii.gz` |
 | Workflow | `/agents`, `/jobs`, `/jobs/{id}`, `…/events`, `…/review` (early stops), `…/correct` (the doctor's changes), `…/support`, `/treatment/{id}` |
 | Reports | `/reports`, `/reports/{id}`, `…/decision`, `…/pdf`, `…/share`, `/shared-reports` |
+| Feedback | `/feedback`, `/feedback/export` (ZIP for training), `/reports/{id}/feedback` |
 | Evidence | `/evidence/ask`, `/guidelines` |
 | Administration | `/admin/users`, `/admin/organization`, `/admin/audit`, `/admin/system`, `/admin/guidelines` |
 | Patient | `/portal`, `/portal/consents/{scope}/{grant or withdraw}` |
 | Health | `/health` |
+
+**DICOM.** When `NEO_DICOM_PORT` is set, NEO also accepts C-STORE and C-ECHO for MR images from the machines in `NEO_DICOM_SENDERS`.
 
 | Role | Can do |
 |---|---|

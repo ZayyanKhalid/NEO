@@ -16,7 +16,9 @@ VALUES = (("tissue", "Tissue result"), ("idh", "IDH"), ("codel_1p19q", "1p/19q c
 
 PROVENANCE = {"synthetic_demo": "SYNTHETIC DEMONSTRATION DATA. Fictional patient, computer-generated scan.",
               "public_demo": "DEMONSTRATION DATA. Public research scan (Medical Segmentation Decathlon, CC-BY-SA 4.0). The patient details are fictional.",
-              "public_demo_lumiere": "DEMONSTRATION DATA. Public hospital scan (LUMIERE, CC0). The patient details are fictional."}
+              "public_demo_lumiere": "DEMONSTRATION DATA. Public hospital scan (LUMIERE, CC0). The patient details are fictional.",
+              "simulated_mri": "DEMONSTRATION DATA. Public research scan sent by a simulated MRI machine. The patient details are fictional.",
+              "received": "Received from a hospital machine over the network"}
 
 
 ORIGIN = {"live": "The AI results are live model output.", "prepared": "The AI results were prepared in advance with the same workflow and models.", "none": "No AI model outlined this scan."}
@@ -79,7 +81,7 @@ def build_content(db, job_id: str, st: dict) -> dict:
         "origin": ORIGIN["prepared" if res.get("prepared") else "live" if (res.get("detection") or {}).get("available") else "none"],
         "assessment": found, "comparison": change,
         "patient": {"id": case.pseudonym, "age": case.age, "sex": case.sex, "history": history_lines(hist.data) if hist else [], "study_date": s.study_date, "modality": s.modality,
-                    "clinician": clinician.name if clinician else "Not recorded"},
+                    "clinician": clinician.name if clinician else "Not recorded", "automatic": j.created_by == "system:receiver"},
         "imaging": {"sequence": ser.sequence, "available": s.quality.get("available", []), "missing": s.quality.get("missing", []), "quality": s.quality.get("rating"),
                     "dims": ser.dims, "spacing_mm": [round(x, 2) for x in ser.spacing], "limitations": limits},
         "findings": {"picture": flat, "lesions": les, "rejected": sum(x.review == "rejected" for x in allr), "edema_ml": sg.edema_ml if les else 0.0, "imaging_signs": [] if flat else signs,

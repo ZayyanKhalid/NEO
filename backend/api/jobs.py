@@ -52,11 +52,15 @@ def start(b: JobIn, u: User = Depends(need("analysis.run")), db: S = Depends(get
         raise HTTPException(409, "Record consent for AI-assisted analysis first.")
     if db.scalar(select(Job.id).where(Job.study_id == st.id, Job.status.in_(["queued", "running", "awaiting_review"]))):
         raise HTTPException(409, "This study already has an analysis in progress.")
-    j = Job(org_id=u.org_id, case_id=st.case_id, study_id=st.id, created_by=u.id, second_opinion=b.second_opinion, result={})
+    return view(db, begin(db, st, u.id, b.second_opinion))
+
+
+def begin(db, st: Study, by: str, second_opinion: bool = True) -> Job:
+    j = Job(org_id=st.org_id, case_id=st.case_id, study_id=st.id, created_by=by, second_opinion=second_opinion, result={})
     db.add(j)
     db.commit()
-    audit.write(db, "job.created", u.id, u.org_id, j.id, st.case_id)
-    return view(db, j)
+    audit.write(db, "job.created", by, st.org_id, j.id, st.case_id)
+    return j
 
 
 @r.get("/jobs/{jid}")

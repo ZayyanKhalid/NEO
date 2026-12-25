@@ -9,6 +9,7 @@ from agents import llm
 from agents.registry import AGENTS, GATES
 from api.common import iso, page
 from api.schemas import Ask, GuidelineIn, OrgPatch, UserIn, UserPatch
+from app import receiver
 from app.config import settings
 from app.db import engine as db_engine
 from app.db import get_db
@@ -169,6 +170,7 @@ def system(u: User = Depends(need("system.read")), db: S = Depends(get_db)):
     return {"environment": s.env, "database": db_engine.dialect.name, "device": engine.device(), "worker": "embedded" if s.embedded_worker else "separate process", "disk_free_gb": round(d.free / 1e9, 1),
             "queue": {k: v for k, v in db.execute(select(Job.status, func.count()).where(Job.org_id == u.org_id).group_by(Job.status))}, "models": models,
             "agents": [{"agent": k, "title": t, "tools": tl} for k, (t, tl) in AGENTS.items()], "gates": GATES, "language_model": llm.status(),
+            "receiving": {"on": receiver.running(), "title": s.dicom_ae_title, "address": f"{s.dicom_host}:{s.dicom_port}", "senders": sorted(k for k, v in s.dicom_senders.items() if v == org.name)},
             "retention": {"days": org.retention_days, "cases_past_retention": old, "note": "Cases are never deleted automatically. A clinician must confirm each deletion."},
             "security": {"files_encrypted": "AES-256-GCM", "clinical_text_encrypted": True, "tls": "terminate at the reverse proxy", "key_source": "environment" if s.master_key else "local development key",
                          "external_ai": "allowed by policy" if s.allow_external_llm else "blocked", "password_hash": "Argon2id"},

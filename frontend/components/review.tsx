@@ -4,13 +4,14 @@ import { Eye, EyeOff, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Cites } from "@/components/evidence";
+import { FeedbackFields } from "@/components/feedback";
 import { LesionFacts } from "@/components/findings";
 import { Provenance } from "@/components/provenance";
 import { current, SignList } from "@/components/signs";
 import { Badge, Button, ErrorText, Field, input, Loading, Notice, Status } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAction, useApi } from "@/lib/hooks";
-import type { Flag, Job, Lesion, ReportFull, SignAnswer, StudyFull, Support, Treatment } from "@/lib/types";
+import type { Feedback, Flag, Job, Lesion, ReportFull, SignAnswer, StudyFull, Support, Treatment } from "@/lib/types";
 
 const box = "rounded-lg border border-line bg-panel p-3";
 
@@ -68,6 +69,7 @@ function Screen({ job, study, unsaved, selected, onSelect, hidden, onHide, onSho
   const [areas, setAreas] = useState<Record<string, Change>>({});
   const [mine, setMine] = useState<Record<string, boolean | null>>({}); // null puts the AI's answer back
   const [sure, setSure] = useState(false);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [next, setNext] = useState("");
   const [rejecting, setRejecting] = useState<string | null>(null);
   const { busy, error, run } = useAction();
@@ -84,10 +86,11 @@ function Screen({ job, study, unsaved, selected, onSelect, hidden, onHide, onSho
   });
   const decide = (decision: "approve" | "reject") => run(async () => {
     const version = decision === "approve" ? await save() : r.version;
-    await api(`/reports/${r.id}/decision`, "POST", { decision, version, comment: decision === "reject" ? rejecting : "", followup_date: next || null });
+    await api(`/reports/${r.id}/decision`, "POST", { decision, version, comment: decision === "reject" ? rejecting : "", followup_date: next || null, feedback });
     onDone();
   });
   const doctor = Object.fromEntries((c.findings.imaging_signs ?? []).filter((x) => x.clinician !== null).map((x) => [x.key, x.clinician]));
+  const rate = job.result?.detection?.available ? <FeedbackFields value={feedback} onChange={setFeedback} /> : null;
   const answer = (k: string) => (k in mine ? mine[k] : doctor[k] ?? null);
   return (
     <div className="space-y-3">
@@ -124,9 +127,10 @@ function Screen({ job, study, unsaved, selected, onSelect, hidden, onHide, onSho
       <section className={`${box} sticky bottom-0 border-accent shadow-lg`} aria-label="Your decision"><h2 className="font-semibold">Your decision</h2>
         {unsaved ? <p className="mt-1 text-sm">Save or discard your changes to the outline first.</p>
           : corrections > 0 ? <><p className="mt-1 text-sm">You made {corrections} correction{corrections > 1 ? "s" : ""}. The measurements, 3D view and draft are updated before you approve.</p><Button className="mt-2 w-full" busy={busy} disabled={blocked} onClick={correct}>{blocked ? "Give a reason for each area you take out" : "Update the draft"}</Button></>
-          : rejecting !== null ? <div className="mt-2 space-y-2"><input autoFocus aria-label="Reason for rejecting the report" placeholder="Reason" className={input} value={rejecting} onChange={(e) => setRejecting(e.target.value)} /><div className="flex gap-2"><Button kind="danger" busy={busy} disabled={!rejecting.trim()} onClick={() => decide("reject")}>Reject the report</Button><Button kind="quiet" onClick={() => setRejecting(null)}>Cancel</Button></div></div>
+          : rejecting !== null ? <div className="mt-2 space-y-2"><input autoFocus aria-label="Reason for rejecting the report" placeholder="Reason" className={input} value={rejecting} onChange={(e) => setRejecting(e.target.value)} />{rate}<div className="flex gap-2"><Button kind="danger" busy={busy} disabled={!rejecting.trim()} onClick={() => decide("reject")}>Reject the report</Button><Button kind="quiet" onClick={() => setRejecting(null)}>Cancel</Button></div></div>
           : <div className="mt-2 space-y-2.5">
             <label className="flex gap-2 text-sm"><input type="checkbox" checked={sure} onChange={(e) => setSure(e.target.checked)} className="mt-1 size-4 shrink-0 accent-[var(--accent)]" />I checked the scan, the outline and this report.</label>
+            {rate}
             <label className="flex items-center justify-between gap-2 text-sm">Next scan (optional)<input type="date" min={new Date().toLocaleDateString("en-CA")} className={`${input} max-w-44`} value={next} onChange={(e) => setNext(e.target.value)} /></label>
             <div className="flex gap-2"><Button className="flex-1" busy={busy} disabled={!sure || impression.trim().length < 5} onClick={() => decide("approve")}>Approve report</Button><Button kind="danger" onClick={() => setRejecting("")}>Reject</Button></div>
             <p className="text-[13px] text-dim">To correct: paint on the scan, change an answer or edit the text above.</p></div>}

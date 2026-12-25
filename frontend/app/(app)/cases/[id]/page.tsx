@@ -11,7 +11,7 @@ import { PROVENANCE } from "@/lib/labels";
 import { useSession } from "@/lib/session";
 import type { CaseFull, Job } from "@/lib/types";
 
-const SCOPES: [string, string, string][] = [["clinical_ai", "AI-assisted analysis", "Needed before any upload or analysis."], ["research", "Research use", "Kept separate from care. No research export exists in this prototype."], ["patient_portal", "Patient portal", "Needed before a summary is shared with the patient."]];
+const SCOPES: [string, string, string][] = [["clinical_ai", "AI-assisted analysis", "Needed before any upload or analysis."], ["research", "Research and training the AI", "Kept separate from care. Needed before a corrected scan can be exported for training."], ["patient_portal", "Patient portal", "Needed before a summary is shared with the patient."]];
 
 function PatientAccount({ c, canLink, onChanged }: { c: CaseFull; canLink: boolean; onChanged: () => void }) {
   const [email, setEmail] = useState("");

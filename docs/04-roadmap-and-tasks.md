@@ -16,7 +16,9 @@ Status: ✅ built and tested here, 🟡 built with a stated limit, ⬜ not built
 | 9 | PDF report | ✅ | |
 | 9b | Language model for wording and guideline search | 🟡 | Works with a small model on the same computer. Optional |
 | 9c | Comparison with the next scan | ✅ | Shown on dated scans of a real patient, and checked on 8 |
+| 9d | Receiving scans from an MRI machine | 🟡 | Real DICOM method, simulated machine |
 | 10 | Doctor approval | ✅ | |
+| 10b | Doctor feedback and export for training | 🟡 | Collected and exported. Retraining is not built |
 | 11 | Demo cases | ✅ | Public research scans, fictional patients |
 | 12 | Security and audit | 🟡 | No outside security test |
 
@@ -31,7 +33,8 @@ Status: ✅ built and tested here, 🟡 built with a stated limit, ⬜ not built
 8. ⬜ Replace the simple brain outline with a validated skull-stripping model.
 9. ⬜ Add face removal for head scans.
 10. ⬜ Obtain ethics approval and test on scans from a hospital. Add metastases, infections and healthy brains.
-11. ⬜ Add DICOMweb and FHIR connections.
+11. 🟡 Hospital connections: ✅ receive scans over DICOM from a simulated machine. ⬜ Try it with a real image store, encrypt the connection, add DICOMweb and laboratory results over FHIR.
+    ⬜ Retrain on doctors' corrections, and use the new version only if it scores better on patients neither version learned from.
 12. ⬜ Move rate limits to shared storage before running more than one API process.
 13. ⬜ Study federated learning once at least three hospitals take part.
 

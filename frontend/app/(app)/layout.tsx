@@ -1,6 +1,6 @@
 "use client";
 import clsx from "clsx";
-import { Activity, BookOpen, FileText, LayoutDashboard, LogOut, Menu, ShieldCheck, Upload, User, Users, X } from "lucide-react";
+import { Activity, BookOpen, ClipboardCheck, FileText, LayoutDashboard, LogOut, Menu, ShieldCheck, Upload, User, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -14,6 +14,7 @@ const NAV = [
   { href: "/upload", label: "Upload scan", icon: Upload, perm: "study.upload" },
   { href: "/jobs", label: "Analyses", icon: Activity, perm: "case.read" },
   { href: "/reports", label: "Reports", icon: FileText, perm: "case.read" },
+  { href: "/feedback", label: "AI feedback", icon: ClipboardCheck, perm: "case.read" },
   { href: "/guidelines", label: "Guidelines", icon: BookOpen, perm: "kb.read" },
   { href: "/admin", label: "Administration", icon: ShieldCheck, perm: "system.read" },
   { href: "/portal", label: "My care", icon: FileText, perm: "portal.read" },

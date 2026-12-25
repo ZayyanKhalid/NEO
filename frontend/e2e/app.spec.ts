@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { promisify } from "node:util";
 
 const slow = process.env.CI ? 4 : 1; // GitHub's computers have no graphics chip
 
@@ -87,6 +89,36 @@ test("one review: upload to approved report, then the next scan is compared", as
   await expect(page.getByText(/Total tumour volume .* mL to/).first()).toBeVisible();
   await expect(page.getByRole("region", { name: "Lesion changes" }).getByRole("row").nth(1)).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("a scan sent by a machine starts by itself, and the doctor's feedback is kept", async ({ page }) => {
+  await login(page, "doctor");
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  const { stdout } = await promisify(execFile)(process.env.PYTHON ?? (process.env.CI ? "python" : "../.venv/bin/python"), ["../demo/mri_machine.py", "--port", "11113"]);
+  expect(stdout).toContain("620 images sent");
+  // nobody touches the page: the dashboard shows the scan, then the finished draft
+  await expect(page.getByText("DEMO-MRI: a new scan arrived from SIMULATED-MRI. NEO has started the analysis.")).toBeVisible({ timeout: 60_000 * slow });
+  const waiting = page.getByRole("listitem").filter({ hasText: "DEMO-MRI" }).filter({ hasText: "Ready for your review" });
+  await waiting.getByRole("link", { name: "Open" }).click({ timeout: 110_000 * slow });
+  await expect(page.getByText("Sent by a simulated MRI machine")).toBeVisible();
+  const decision = page.getByRole("region", { name: "Your decision" });
+  await decision.getByRole("button", { name: "Needed small fixes" }).click({ timeout: 30_000 * slow });
+  await decision.getByRole("button", { name: "Missed part of it" }).click();
+  await clean(page, "review with feedback");
+  await decision.getByRole("button", { name: "Good", exact: true }).click(); // changed their mind
+  await expect(decision.getByRole("button", { name: "Missed part of it" })).toHaveCount(0);
+  await decision.getByLabel(/I checked the scan/).check();
+  await decision.getByRole("button", { name: "Approve report" }).click();
+  await page.getByRole("link", { name: "Open the report" }).click({ timeout: 60_000 * slow });
+  await expect(page.getByText("Started automatically when the scan arrived")).toBeVisible();
+  await expect(page.getByText(/overlap by 100%/)).toBeVisible();
+  await page.getByRole("link", { name: "AI feedback" }).click();
+  const row = page.getByRole("row").filter({ hasText: "DEMO-MRI" });
+  await expect(row.getByText("Ready", { exact: true })).toBeVisible();
+  await clean(page, "feedback");
+  const file = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export for training" }).click();
+  expect(readFileSync(await (await file).path()).subarray(0, 2).toString()).toBe("PK");
 });
 
 test("the outline can be redrawn on the final screen", async ({ page }) => {
@@ -255,8 +287,11 @@ for (const theme of ["light", "dark"] as const) test(`pages meet WCAG checks in 
   await page.emulateMedia({ colorScheme: theme });
   await page.goto("/");
   await clean(page, "landing");
+  await page.goto("/login");
+  await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+  await clean(page, "login");
   await login(page, "doctor");
-  for (const path of ["/dashboard", "/cases", "/upload", "/jobs", "/reports", "/guidelines", "/account"]) {
+  for (const path of ["/dashboard", "/cases", "/upload", "/jobs", "/reports", "/feedback", "/guidelines", "/account"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByRole("status")).toHaveCount(0);
@@ -270,7 +305,7 @@ for (const theme of ["light", "dark"] as const) test(`pages meet WCAG checks in 
   await expect(page.getByRole("heading", { name: "Imaging findings" })).toBeVisible();
   await clean(page, "report");
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const path of ["/", "/dashboard", "/cases", "/upload", "/guidelines"]) {
+  for (const path of ["/", "/dashboard", "/cases", "/upload", "/feedback", "/guidelines"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);

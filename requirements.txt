@@ -15,6 +15,7 @@ psycopg[binary]==3.3.10
 pydantic==2.14.4
 pydantic-settings==2.16.4
 pydicom==3.0.2
+pynetdicom==3.0.4
 PyJWT==2.15.1
 PyOTP==2.12.5
 python-bidi==0.6.12

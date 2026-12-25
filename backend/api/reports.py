@@ -8,10 +8,11 @@ from sqlalchemy.orm import Session as S
 
 from agents.coordinator import FINAL
 from agents.safety import definitive
+from api import feedback
 from api.common import iso, page, report_row
 from api.schemas import Email, ReportDecision, ReportEdit
 from app.db import get_db
-from app.models import Job, Lesion, Report, ReportApproval, ReportShare, ReportVersion, TreatmentItem, User
+from app.models import Feedback, Job, Lesion, Report, ReportApproval, ReportShare, ReportVersion, TreatmentItem, User
 from reporting import service
 from security import audit
 from security.auth import current_user, need, owned
@@ -44,7 +45,7 @@ def get(rid: str, u: User = Depends(need("case.read")), db: S = Depends(get_db))
     names = {x.id: x.name for x in db.scalars(select(User).where(User.org_id == rep.org_id))}
     j = db.get(Job, rep.job_id)
     audit.write(db, "report.viewed", u.id, rep.org_id, rid, rep.case_id)
-    return {**report_row(db, rep), "content": service.version(db, rep).content, "can_decide": (j.pending or {}).get("kind") == FINAL and rep.org_id == u.org_id,
+    return {**report_row(db, rep), "feedback": feedback.row(db.scalar(select(Feedback).where(Feedback.job_id == rep.job_id))) if rep.org_id == u.org_id else None, "can_rate": rep.org_id == u.org_id and rep.status != "draft", "content": service.version(db, rep).content, "can_decide": (j.pending or {}).get("kind") == FINAL and rep.org_id == u.org_id,
             "versions": [{"version": v.version, "at": iso(v.created_at), "by": names.get(v.edited_by, "NEO"), "note": v.note} for v in
                          db.scalars(select(ReportVersion).where(ReportVersion.report_id == rid).order_by(ReportVersion.version.desc()))],
             "approvals": [{"decision": a.decision, "version": a.version, "at": iso(a.created_at), "by": names.get(a.user_id), "comment": a.comment} for a in
@@ -90,10 +91,15 @@ def decide(rid: str, b: ReportDecision, u: User = Depends(need("report.approve")
     db.add(ReportApproval(report_id=rid, version=b.version, user_id=u.id, decision=rep.status, comment=b.comment, content_sha256=hashlib.sha256(json.dumps(v.content, sort_keys=True).encode()).hexdigest()))
     if b.followup_date:
         j.result = {**(j.result or {}), "next_scan": b.followup_date.isoformat()}
+    if b.feedback:
+        db.flush()  # the areas the doctor took out count
+        feedback.save(db, rep, u, b.feedback)
     j.resume = {"action": b.decision}
     j.status, j.pending = "queued", None
     db.commit()
     audit.write(db, f"report.{rep.status}", u.id, u.org_id, rid, rep.case_id, version=b.version)
+    if b.feedback:
+        audit.write(db, "feedback.saved", u.id, u.org_id, rid, rep.case_id, rating=b.feedback.rating)
     return get(rid, u, db)
 
 

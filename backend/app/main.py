@@ -10,8 +10,8 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import inspect
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from api import admin, auth, cases, jobs, reports, studies
-from app import worker
+from api import admin, auth, cases, feedback, jobs, reports, studies
+from app import receiver, worker
 from app.config import settings
 from app.db import engine as db_engine
 from security.auth import limiter
@@ -28,8 +28,11 @@ async def life(app: FastAPI):
     if settings().embedded_worker:
         t = threading.Thread(target=worker.loop, args=(stop,), daemon=True, name="neo-worker")
         t.start()
+    inbox = receiver.start() if settings().dicom_port else None
     yield
     stop.set()
+    if inbox:
+        inbox.close()
     if t:
         t.join(timeout=5)
 
@@ -71,7 +74,7 @@ async def bad_input(_: Request, e: RequestValidationError):
     return JSONResponse({"error": {"message": "Check the highlighted fields.", "fields": [{"field": ".".join(str(x) for x in i["loc"][1:]), "message": i["msg"].removeprefix("Value error, ")} for i in e.errors()]}}, 422)
 
 
-for m in (auth, cases, studies, jobs, reports, admin):
+for m in (auth, cases, studies, jobs, reports, feedback, admin):
     app.include_router(m.r, prefix="/api")
 
 

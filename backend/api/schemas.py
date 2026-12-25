@@ -152,11 +152,18 @@ class ReportEdit(In):
     note: str = Field("", max_length=300)
 
 
+class FeedbackIn(In):
+    rating: Literal["good", "small_fixes", "wrong"]
+    reasons: list[Literal["missed", "too_much", "wrong_place", "swelling", "other"]] = Field([], max_length=5)
+    comment: str = Field("", max_length=400)
+
+
 class ReportDecision(In):
     decision: Literal["approve", "reject"]
     version: int
     comment: str = Field("", max_length=1000)
     followup_date: date | None = None
+    feedback: FeedbackIn | None = None
 
 
 class CompareIn(In):

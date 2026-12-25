@@ -27,11 +27,13 @@ To help qualified clinicians review brain imaging for research and demonstration
 | Collect | Case code, age and sex. No name field exists for patients |
 | Consent | Needed before upload. Recorded per purpose, can be withdrawn, every change is kept |
 | Upload | DICOM fields go through an allow-list. Private tags are dropped. UIDs are replaced. The original file is deleted |
+| Receive from a machine | Only listed machines can connect. The first image is checked, so a scan of an unknown patient or without consent is not kept. Images of two patients never mix. The typed patient ID is not stored or logged |
 | Text in pixels | A simple detector stops suspicious images for a doctor. On 140 public pictures it found every name or number we added in a corner, and stopped 14 pictures for no clear reason. **It can miss text, above all text written over the head** |
 | Faces | **Not removed.** A 3D head scan can identify a person |
 | Store | Images, notes and reports are encrypted with AES-256-GCM |
 | Use | Role and hospital checks on every request, and an audit entry |
 | Share | One approved report to one named clinician |
+| Training | Only approved scans with the patient's separate permission can be exported. Names, case codes and dates are left out. **The shape of the face remains** |
 | Outside services | None by default |
 | Delete | A clinician confirms by typing the case code. Files are removed; the audit entry stays |
 

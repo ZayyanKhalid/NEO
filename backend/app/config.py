@@ -28,6 +28,12 @@ class Settings(BaseSettings):
     device: str = "auto"
     mc_passes: int = 5
     retention_days: int = 365
+    # Receiving scans from MRI machines or a hospital image store (DICOM C-STORE). 0 keeps it off.
+    dicom_port: int = 0
+    dicom_host: str = "127.0.0.1"
+    dicom_ae_title: str = "NEO"
+    dicom_senders: dict[str, str] = {}  # the name each machine sends under -> its hospital in NEO. Nobody else may connect
+    dicom_quiet_seconds: float = 4  # a scan is complete when nothing more has arrived for this long
     # Optional language model. "none" keeps every sentence template- or evidence-derived.
     llm_provider: str = "none"  # none | openai_compatible
     llm_base_url: str = "http://127.0.0.1:11434/v1"

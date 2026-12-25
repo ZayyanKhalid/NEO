@@ -1,6 +1,6 @@
 # Testing report
 
-Tested on 24 December 2026, on one Apple M4 laptop (16 GB, macOS, Python 3.12, Node 24) with SQLite. The networks were scored on public scans of patients kept out of training. **No doctor took part, and NEO was not used in a hospital.**
+Tested on 24 to 26 December 2026, on one Apple M4 laptop (16 GB, macOS, Python 3.12, Node 24) with SQLite. The networks were scored on public scans of patients kept out of training. **No doctor took part, and NEO was not used in a hospital.**
 
 ## Summary
 
@@ -11,13 +11,14 @@ Tested on 24 December 2026, on one Apple M4 laptop (16 GB, macOS, Python 3.12, N
 | Five findings | 13 passed |
 | Coordinator, agents, guidance and reports | 63 passed |
 | Trained networks | 26 passed |
-| Browser tests on the production build | 9 passed |
+| Receiving scans and doctor feedback | 10 passed |
+| Browser tests on the production build | 10 passed |
 | Python and TypeScript linting, type check, production build | Clean |
 | `npm audit`, production packages | 0 known vulnerabilities |
 | `pip-audit` | 1, not reachable from this app. See [SECURITY.md](../SECURITY.md) |
-| Install from the ZIP in an empty folder, then all backend tests again | Installed, all passed |
+| Install from the ZIP in an empty folder, then all backend tests again (24 December) | Installed, all passed |
 
-The first four suites use a stand-in for the networks to stay fast. The trained networks run for real in the fifth suite and in the browser tests.
+The trained networks run for real in their own suite and in the browser tests. The other suites use a stand-in to stay fast.
 
 ## What the tests prove
 
@@ -31,6 +32,8 @@ The first four suites use a stand-in for the networks to stay fast. The trained 
 | Coordinator | It picks steps from the results, not from a list. Doubt or disagreement leads to one second look, then a stop. An unsupported claim is written out of the draft. A correction repeats only what depends on it |
 | Early stops | Missing consent, a possible name in the image, a poor scan, an unsure model, conflicting results and a step that keeps failing each stop the work. Nothing else does |
 | Doctor control | One final review. Areas taken out stay out of the report. Nothing is final or released before approval |
+| Scans from a machine | A simulated MRI machine sends a scan with the standard method, and the draft waits for the doctor without anyone touching NEO. Unknown machines, unknown patients, missing consent, mixed patients, broken transfers and repeats are refused. **Not tested with a real scanner** |
+| Feedback | Stored with the decision. Only approved scans with permission, whose outline was good or was corrected, can be exported, without names, case codes or dates. Withdrawn permission is respected |
 | Failure | Missing models fall back to manual work. A crashed worker resumes. Agents cannot use tools outside their list |
 | Language model text | Text with an added number, location, tumour type or diagnosis is thrown away and the fixed wording is used. Tested with a stand-in, then tried with Qwen3-4B on two real drafts and three guideline questions. All five passed in the end. One draft was first thrown away for saying "decreased", which is now allowed when it matches the measurement |
 | Guidance | The right passages are found. "No suitable guidance" is said plainly. No text contains a dose. Hidden instructions in documents are quarantined |

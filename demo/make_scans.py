@@ -39,37 +39,43 @@ def dicom_zip(c, every: int = 2, drop: tuple = ()) -> bytes:
 
 
 def dicom_study(series: dict[str, np.ndarray], affine, every: int = 1, drop: tuple = ()) -> bytes:
-    """Axial DICOM series with fictional identifiers, so the de-identification step has something to remove."""
-    buf, study, frame = io.BytesIO(), generate_uid(), generate_uid()
+    buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for name, image in series.items():
-            v, uid = (image / image.max() * 4000).astype(np.int16), generate_uid()
-            sp = [float(affine[i, i]) for i in range(3)]
-            text, agent, tr, te, ti = HEADERS[name]
-            for n, k in enumerate(range(0, v.shape[2], every)):
-                if n in drop:
-                    continue
-                m = FileMetaDataset()
-                m.MediaStorageSOPClassUID, m.MediaStorageSOPInstanceUID, m.TransferSyntaxUID = MRImageStorage, generate_uid(), ExplicitVRLittleEndian
-                d = FileDataset(None, {}, file_meta=m, preamble=b"\0" * 128)
-                d.SOPClassUID, d.SOPInstanceUID, d.StudyInstanceUID, d.SeriesInstanceUID, d.FrameOfReferenceUID = MRImageStorage, m.MediaStorageSOPInstanceUID, study, uid, frame
-                d.PatientName, d.PatientID, d.PatientBirthDate, d.InstitutionName, d.ReferringPhysicianName = "FICTIONAL^DEMO", "MRN-000000", "19900101", "Fictional Hospital", "NOBODY^DR"
-                d.StudyDate, d.AccessionNumber, d.Modality, d.SeriesDescription, d.ContrastBolusAgent = "20260110", "ACC-0", "MR", text, agent
-                d.RepetitionTime, d.EchoTime, d.InversionTime, d.MagneticFieldStrength, d.SliceThickness, d.InstanceNumber = tr, te, ti, 3, every * sp[2], n + 1
-                d.add_new((0x0009, 0x0010), "LO", "FICTIONAL PRIVATE")
-                d.add_new((0x0009, 0x1001), "LO", "private value")
-                # RAS array to LPS slice: columns run to patient left, rows to posterior.
-                px = v[::-1, ::-1, k].T
-                d.Rows, d.Columns = px.shape
-                d.PixelSpacing, d.ImageOrientationPatient = [sp[1], sp[0]], [1, 0, 0, 0, 1, 0]
-                x = affine @ [v.shape[0] - 1, v.shape[1] - 1, k, 1]
-                d.ImagePositionPatient = [float(-x[0]), float(-x[1]), float(x[2])]
-                d.SamplesPerPixel, d.PhotometricInterpretation, d.BitsAllocated, d.BitsStored, d.HighBit, d.PixelRepresentation = 1, "MONOCHROME2", 16, 16, 15, 1
-                d.PixelData = px.tobytes()
-                f = io.BytesIO()
-                pydicom.dcmwrite(f, d, enforce_file_format=True)
-                z.writestr(f"{name}/IM{n:04d}.dcm", f.getvalue())
+        for name, n, d in dicom_images(series, affine, every, drop):
+            f = io.BytesIO()
+            pydicom.dcmwrite(f, d, enforce_file_format=True)
+            z.writestr(f"{name}/IM{n:04d}.dcm", f.getvalue())
     return buf.getvalue()
+
+
+def dicom_images(series: dict[str, np.ndarray], affine, every: int = 1, drop: tuple = (), patient: str = "MRN-000000", day: str = "20260110"):
+    """Axial DICOM series with fictional identifiers, so the de-identification step has something to remove."""
+    study, frame = generate_uid(), generate_uid()
+    for name, image in series.items():
+        v, uid = (image / image.max() * 4000).astype(np.int16), generate_uid()
+        sp = [float(affine[i, i]) for i in range(3)]
+        text, agent, tr, te, ti = HEADERS[name]
+        for n, k in enumerate(range(0, v.shape[2], every)):
+            if n in drop:
+                continue
+            m = FileMetaDataset()
+            m.MediaStorageSOPClassUID, m.MediaStorageSOPInstanceUID, m.TransferSyntaxUID = MRImageStorage, generate_uid(), ExplicitVRLittleEndian
+            d = FileDataset(None, {}, file_meta=m, preamble=b"\0" * 128)
+            d.SOPClassUID, d.SOPInstanceUID, d.StudyInstanceUID, d.SeriesInstanceUID, d.FrameOfReferenceUID = MRImageStorage, m.MediaStorageSOPInstanceUID, study, uid, frame
+            d.PatientName, d.PatientID, d.PatientBirthDate, d.InstitutionName, d.ReferringPhysicianName = "FICTIONAL^DEMO", patient, "19900101", "Fictional Hospital", "NOBODY^DR"
+            d.StudyDate, d.AccessionNumber, d.Modality, d.SeriesDescription, d.ContrastBolusAgent = day, "ACC-0", "MR", text, agent
+            d.RepetitionTime, d.EchoTime, d.InversionTime, d.MagneticFieldStrength, d.SliceThickness, d.InstanceNumber = tr, te, ti, 3, every * sp[2], n + 1
+            d.add_new((0x0009, 0x0010), "LO", "FICTIONAL PRIVATE")
+            d.add_new((0x0009, 0x1001), "LO", "private value")
+            # RAS array to LPS slice: columns run to patient left, rows to posterior.
+            px = v[::-1, ::-1, k].T
+            d.Rows, d.Columns = px.shape
+            d.PixelSpacing, d.ImageOrientationPatient = [sp[1], sp[0]], [1, 0, 0, 0, 1, 0]
+            x = affine @ [v.shape[0] - 1, v.shape[1] - 1, k, 1]
+            d.ImagePositionPatient = [float(-x[0]), float(-x[1]), float(x[2])]
+            d.SamplesPerPixel, d.PhotometricInterpretation, d.BitsAllocated, d.BitsStored, d.HighBit, d.PixelRepresentation = 1, "MONOCHROME2", 16, 16, 15, 1
+            d.PixelData = px.tobytes()
+            yield name, n, d
 
 
 def public(name: str) -> tuple[dict[str, np.ndarray], np.ndarray, np.ndarray]:

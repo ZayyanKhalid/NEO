@@ -18,6 +18,8 @@ About 7 minutes. Run `scripts/setup.sh` beforehand. If you use the language mode
 | 12 | Show the volume change on the final screen, about +135% | "Real scans, ten weeks apart. Experts also rated this patient as progressing. We picked this patient because the change is easy to see." | Live |
 | 13 | Sign in as the administrator, open **Audit log** | "Every step is here, and the chain shows if anyone changed it." | Live |
 
+**A scan that arrives by itself.** The case **DEMO-MRI** is waiting for one. Stay on the dashboard, then run `scripts/run-mri-machine.sh` in another Terminal tab. Say: "This is a simulated MRI machine, but it sends the scan with the same method real machines use." The scan shows up under **Reminders and alerts**, and about half a minute later under **Waiting for a doctor**. Open it, rate the outline, approve, then show **AI feedback**. Every run counts as a new scan, so a second run in the same case is compared with the first and shows no change. For a fresh start, create a case with consent and add its code: `scripts/run-mri-machine.sh MY-CODE`.
+
 **Short of time?** DEMO-001 already has one finished analysis, so steps 3 to 10 can be shown from the finished case.
 
 **Other cases.** **DEMO-001** also has a second scan, but its real order is unknown. **DEMO-004** has a tumour that does not enhance, so the answers differ. **DEMO-003** has only one series, so it shows an early stop. **DEMO-005** is a single PNG picture. To show an upload, use `data/demo_scans/demo-picture.png`.

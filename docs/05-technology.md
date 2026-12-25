@@ -3,6 +3,7 @@
 | Need | Choice | Why | Considered instead |
 |---|---|---|---|
 | Web app | Next.js, React, TypeScript, Tailwind | Requested. Good typing and routing | |
+| Receiving scans | pynetdicom, inside the backend | The standard method MRI machines use, in a small Python library. Nothing extra to run | Orthanc, a full image store. Better once several hospital systems connect |
 | Slice viewer | Our own canvas viewer | Needs only three linked planes, overlays, rulers and painting. Small, no workers to configure | Cornerstone3D. Better once the app needs PACS streaming, many series or DICOM segmentation files |
 | 3D | three.js with React Three Fiber | Handles meshes, clipping and picking | VTK.js, stronger for volume rendering |
 | API | FastAPI | Typed, documents itself | |

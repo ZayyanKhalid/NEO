@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DayBars } from "@/components/charts";
 import { Button, Empty, ErrorText, LinkButton, Loading, Notice, PageHead, Panel, when } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -18,6 +18,10 @@ export default function Dashboard() {
   const { user } = useSession();
   const { data: d, error, loading, reload } = useApi<Dash>("/dashboard");
   const [gone, setGone] = useState<string[]>([]);
+  useEffect(() => { // a scan can arrive from a machine at any time
+    const t = setInterval(() => { if (!document.hidden) reload(); }, 5000);
+    return () => clearInterval(t);
+  }, [reload]);
   if (loading) return <Loading />;
   if (!d) return <ErrorText>{error?.message}</ErrorText>;
   const facts: [string, React.ReactNode, string][] = [["Active cases", d.cases, "/cases"], ["Running now", d.running, "/jobs"], ["Failed", d.failed, "/jobs?status=failed"], ["Approved reports", d.approved_reports, "/reports"]];

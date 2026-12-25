@@ -17,7 +17,9 @@
 | Urdu and Roman Urdu text | Fixed templates. **Not yet checked by a clinician who speaks the language** |
 | Single PNG or JPEG picture | **Experimental.** Live outline by a third network trained on public pictures. It wrongly marks about 1 in 4 pictures without a tumour. No size, volume, 3D view or five findings, because a picture has no scale |
 | CT, meningiomas, metastases | Planned for later. NEO reads brain MRI only |
-| Email, hospital systems (DICOMweb, FHIR), federated learning | Not built |
+| Receiving scans over DICOM | Live, **shown only with our own simulated MRI machine**. Never tried with a real scanner or hospital system |
+| Doctor feedback and the export for training | Live. **No model has been retrained on it yet.** Retraining and the comparison of versions are planned |
+| Email, DICOMweb, laboratory results (FHIR), federated learning | Not built |
 
 ## Limitations
 **Clinical**
@@ -44,6 +46,8 @@
 **Technical**
 - NVIDIA GPUs and Windows were not tested. The Docker stack with PostgreSQL builds, starts and answers in the automatic tests on GitHub (24 December 2026). No scan was analysed there.
 - No CT model, face removal, DICOMweb, FHIR or federated learning.
+- Receiving scans: MRI images in single-frame, uncompressed DICOM only. The connection is not encrypted and a machine is recognised only by its name, so it listens to this computer only unless you change that. The patient ID sent by the machine must equal the case code. A scan still arriving when NEO stops must be sent again.
+- The overlap on the **AI feedback** page looks higher than in an independent test, because doctors start from the AI's outline.
 - No email service. Rate limits and workflow checkpoints live on one machine.
 - Text inside images may be missed.
 

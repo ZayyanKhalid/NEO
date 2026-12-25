@@ -34,6 +34,9 @@ Only `frontend/` can run there, with `BACKEND_URL` set to the API address. The A
 | Power | A stopped analysis returns to the queue after the restart |
 | Language model | Leave it off, or run it on a computer with 16 GB of memory |
 
+## Receiving scans from MRI machines (optional)
+Off unless `NEO_DICOM_PORT` is set. `scripts/run-backend.sh` turns it on for the simulated machine on the same computer, unless `.env` has its own setting. For another machine, set the four `NEO_DICOM_` values in `.env`. The connection is not encrypted, so use it only inside a protected network. **Tested only with our simulated machine.** With Docker it stays off, and the port is not published.
+
 ## Language model (optional)
 It words the impression from the measured facts and summarises guideline passages. It never sees a scan and decides nothing. Without it, NEO uses fixed wording.
 

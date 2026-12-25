@@ -11,7 +11,7 @@ import type { Page, Source } from "@/lib/types";
 type U = { id: string; name: string; email: string; role: string; status: string; email_verified: boolean; mfa_enabled: boolean };
 type Sys = {
   environment: string; database: string; device: string; worker: string; disk_free_gb: number; queue: Record<string, number>; models: { name: string; loaded: boolean; error?: string; version?: string }[];
-  agents: { agent: string; title: string; tools: string[] }[]; gates: Record<string, string>; language_model: Record<string, unknown>; retention: { days: number; cases_past_retention: number; note: string };
+  agents: { agent: string; title: string; tools: string[] }[]; gates: Record<string, string>; language_model: Record<string, unknown>; receiving: { on: boolean; title: string; address: string; senders: string[] }; retention: { days: number; cases_past_retention: number; note: string };
   security: Record<string, string | boolean>; model_versions: { name: string; version: string; training_data: string; metrics: Record<string, unknown>; active: boolean; sha256: string }[];
 };
 type Doc = Source & { license: string; passages: number; flags: string[]; preview: string[] };
@@ -68,6 +68,7 @@ function System() {
       <Panel title="Security">{dl(d.security)}</Panel>
       <Panel title="Models" className="lg:col-span-2">{d.model_versions.length ? <div className="grid gap-4 md:grid-cols-2">{d.model_versions.map((m) => { const l = d.models.find((x) => x.name === m.name); return <div key={m.name + m.version} className="rounded-md border border-line p-3"><p className="flex items-center justify-between font-semibold"><span className="num">{m.name} {m.version}</span>{l && <Badge tone={l.loaded ? "good" : "bad"}>{l.loaded ? "Loaded, checksum matches" : l.error}</Badge>}</p><p className="mb-2 text-sm text-dim">{m.training_data}</p>{dl(m.metrics)}<p className="num mt-2 text-[13px] text-dim">SHA-256 {m.sha256}…</p></div>; })}</div> : <Empty>No model is registered.</Empty>}<p className="mt-3 text-sm text-dim">Scores come from computer-generated test scans. They say nothing about accuracy in patients.</p></Panel>
       <Panel title="Agents and their permissions" className="lg:col-span-2" pad={false}><Table label="Agents" head={["Agent", "Tools it may use"]}>{d.agents.map((a) => <tr key={a.agent}><td className="font-medium whitespace-nowrap">{a.title}</td><td>{a.tools.map(words).join(", ")}</td></tr>)}</Table><p className="px-4 pb-3 text-sm text-dim">A request for any other tool is refused and logged. No agent can approve, prescribe, message a patient or change access. These permissions are fixed in code.</p></Panel>
+      <Panel title="Scans from MRI machines">{dl(d.receiving.on ? { receiving: "On", name_in_dicom: d.receiving.title, address: d.receiving.address, machines_allowed: d.receiving.senders.join(", ") || "None for this hospital" } : { receiving: "Off" })}</Panel>
       <Panel title="Language model">{dl(d.language_model)}</Panel>
     </div>
   );

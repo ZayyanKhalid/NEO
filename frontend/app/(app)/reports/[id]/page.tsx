@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { SourceLine } from "@/components/evidence";
+import { FeedbackPanel } from "@/components/feedback";
 import { doctorSaid, SIGN_STATE } from "@/components/signs";
 import { GuidelineItem } from "@/components/support";
 import { Badge, Button, Dialog, Empty, ErrorText, Field, input, LinkButton, Loading, Notice, PageHead, Panel, Status, Table, when } from "@/components/ui";
@@ -14,7 +15,7 @@ import type { ReportFull, Support } from "@/lib/types";
 export default function ReportPage() {
   const { id } = useParams<{ id: string }>();
   const { can } = useSession();
-  const { data: r, error } = useApi<ReportFull>(`/reports/${id}`);
+  const { data: r, error, setData } = useApi<ReportFull>(`/reports/${id}`);
   const { data: sup, error: supErr } = useApi<Support>(r ? `/jobs/${r.job_id}/support?t=${r.status}` : null);
   const [share, setShare] = useState(false);
   const [shared, setShared] = useState<string | null>(null);
@@ -53,8 +54,9 @@ export default function ReportPage() {
         <div className="space-y-5">
           {r.status === "draft" && (r.can_decide && can("report.approve") ? <Notice tone="wait" title="Waiting for your review"><p>You decide on the final screen, next to the scan.</p><div className="mt-2"><LinkButton href={`/studies/${r.study_id}`}>Open the final review</LinkButton></div></Notice> : <Notice tone="wait">Waiting for a doctor to approve.</Notice>)}
           {r.approvals.length > 0 && <Panel title="Sign-off">{r.approvals.map((a) => <div key={a.at} className="text-sm"><Badge tone={a.decision === "approved" ? "good" : "bad"}>{a.decision === "approved" ? "Approved" : "Rejected"}</Badge> version {a.version} by {a.by}<p className="text-dim">{when(a.at)}</p>{a.comment && <p>{a.comment}</p>}</div>)}</Panel>}
+          {r.can_rate && f.models.length > 0 && (r.feedback || can("report.approve")) && <Panel title="Feedback on the AI"><FeedbackPanel report={r.id} saved={r.feedback} onSaved={(feedback) => setData({ ...r, feedback })} /></Panel>}
           <Panel title="Version history"><ol className="space-y-2 text-sm">{r.versions.map((v) => <li key={v.version}><span className="num font-medium">v{v.version}</span> {v.by}<p className="text-[13px] text-dim">{when(v.at)}{v.note && `. ${v.note}`}</p></li>)}</ol></Panel>
-          <Panel title="Clinical details used"><p className="text-sm text-dim">Requested by {c.patient.clinician}</p>{c.patient.history.length ? <ul className="mt-2 list-disc space-y-0.5 pl-4 text-sm">{c.patient.history.map((h) => <li key={h}>{h}</li>)}</ul> : <p className="mt-2 text-sm">No clinical history was recorded.</p>}</Panel>
+          <Panel title="Clinical details used"><p className="text-sm text-dim">{c.patient.automatic ? "Started automatically when the scan arrived" : `Requested by ${c.patient.clinician}`}</p>{c.patient.history.length ? <ul className="mt-2 list-disc space-y-0.5 pl-4 text-sm">{c.patient.history.map((h) => <li key={h}>{h}</li>)}</ul> : <p className="mt-2 text-sm">No clinical history was recorded.</p>}</Panel>
         </div>
       </div>
       <Dialog open={share} onClose={() => setShare(false)} title="Share this report">

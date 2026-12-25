@@ -56,6 +56,8 @@ NEO is designed to support **SDG 3** (good health), **SDG 9** (innovation and in
 
 - **Runs locally.** NEO works on a single computer, and scans do not need to go to the cloud.
 - **Grows with new knowledge.** New guidelines and languages can be added for new countries.
+- **Fits hospital systems.** NEO can receive scans over DICOM, the standard MRI machines use, and starts by itself. Shown with a simulated machine.
+- **Improves with doctors.** They rate and correct each outline, and with the patient's permission those corrections can train the next version.
 - **Ready for more agents.** Each agent does one job, so new ones can join the same workflow.
 - **From Pakistan to the world.** The aim is to start with hospitals and clinics in Pakistan, then expand.
 
@@ -67,7 +69,7 @@ NEO is designed to support **SDG 3** (good health), **SDG 9** (innovation and in
 | Imaging AI | PyTorch, our own trained 3D U-Net, nnU-Net as a second opinion |
 | Explainability | Agreement between models, heatmaps |
 | Evidence and drafting | RAG over an approved library, Qwen3-4B running locally (optional) |
-| Scan processing | DICOM, SimpleITK for lining up follow-up scans |
+| Scan processing | DICOM files and DICOM receiving (pynetdicom), SimpleITK for lining up follow-up scans |
 | Backend | Python, FastAPI, SQLite |
 | Frontend | Next.js, React, TypeScript, Tailwind CSS |
 
@@ -95,11 +97,17 @@ scripts/run-backend.sh
 scripts/run-frontend.sh
 ```
 
+To watch a scan arrive by itself, sign in, then run the simulated MRI machine in a third terminal.
+
+```bash
+scripts/run-mri-machine.sh
+```
+
 Sign in with a demo account from [`demo/accounts.json`](demo/accounts.json) and follow the [demo script](docs/13-demo-script.md). To add the local language model, see [Deployment](docs/10-deployment.md).
 
 ## What's next
 
-Test NEO with doctors, measure the time it saves, and work with more hospitals. See the [roadmap](docs/04-roadmap-and-tasks.md).
+Test NEO with doctors, measure the time it saves, connect it to a hospital's own systems, and retrain the model on doctors' corrections. See the [roadmap](docs/04-roadmap-and-tasks.md).
 
 ## Learn more
 

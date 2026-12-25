@@ -93,9 +93,13 @@ def main():
         make(scans)
     with Session() as db:
         orgs, u = base(db)
-        if db.scalar(select(PatientCase).where(PatientCase.is_demo)):
-            return print("Demo cases already exist. Nothing else to do.")
         doc, t0 = u["doctor"], time.time()
+        if not db.scalar(select(PatientCase).where(PatientCase.pseudonym == "DEMO-MRI", PatientCase.org_id == orgs[0].id)):
+            w = case(db, orgs[0], doc, "DEMO-MRI", 49, "male", {"seizures": True, "raised_pressure": False, "tissue": "not done"})  # has no scan: scripts/run-mri-machine.sh sends one
+            db.add(Consent(case_id=w.id, scope="research", granted=True, recorded_by=doc.id, note=BY_SCRIPT))
+            db.commit()
+        if db.scalar(select(PatientCase).where(PatientCase.is_demo, PatientCase.pseudonym != "DEMO-MRI")):
+            return print("The other demo cases already exist. Nothing else to do.")
         load = lambda n: [(scans / f"{n}-{x}.nii.gz").read_bytes() for x in KINDS]  # noqa: E731
         add = lambda org, c, n, day, label, source="public_demo": ingest(db, org.id, c.id, load(n), "MR", "auto", day, label, source, [HINTS[x] for x in KINDS])  # noqa: E731
         a = case(db, orgs[0], doc, "DEMO-001", 54, "female", {"seizures": True, "raised_pressure": False, "focal_deficit": True, "altered_consciousness": False, "prior_cancer": False, "tissue": "glioblastoma", "idh": "wild-type",

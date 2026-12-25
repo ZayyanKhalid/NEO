@@ -39,7 +39,7 @@ def finish(jid: str, status: str, error: str | None = None, pending: dict | None
         j = db.get(Job, jid)
         j.status, j.error, j.pending, j.resume = status, error, pending, None
         # an earlier request for review has been answered once the workflow moves on
-        db.query(Notification).filter(Notification.case_id == j.case_id, Notification.kind == "review_needed").update({"done": True})
+        db.query(Notification).filter(Notification.case_id == j.case_id, Notification.kind.in_(["review_needed", "scan_received"])).update({"done": True})
         if pending:
             case = db.get(PatientCase, j.case_id)
             db.add(Notification(org_id=j.org_id, case_id=j.case_id, kind="review_needed", text=f"{case.pseudonym}: {GATES[pending['kind']].lower()}."))

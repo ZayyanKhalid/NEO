@@ -56,11 +56,14 @@ export type Timeline = {
   comparisons: Comparison[]; events: { at: string; action: string }[]; note: string;
 };
 export type Drafted = { earlier_date: string; baseline_total_ml: number; current_total_ml: number; change_pct: number | null; summary: string; note: string; aligned: boolean };
+export type Feedback = { rating: "good" | "small_fixes" | "wrong"; reasons: string[]; comment: string };
+export type FeedbackSaved = Feedback & { overlap: number | null; at: string };
 export type ReportFull = ReportRow & {
+  feedback: FeedbackSaved | null; can_rate: boolean;
   can_decide: boolean; versions: { version: number; at: string; by: string; note: string }[]; approvals: { decision: string; version: number; at: string; by: string; comment: string }[]; warnings?: string[];
   content: {
     disclaimer: string; provenance: string; origin: string; wording?: { used: boolean; model?: string; reason?: string }; impression: string; clinician_comments: string; missing_information: string[]; references: Source[]; safety: Flag[]; comparison: Drafted | null;
-    patient: { history: string[]; study_date: string; modality: string; clinician: string; age: number | null; sex: string | null; id: string }; imaging: { sequence: string; limitations: string[]; quality: string; missing: { sequence: string }[] };
+    patient: { history: string[]; study_date: string; modality: string; clinician: string; automatic?: boolean; age: number | null; sex: string | null; id: string }; imaging: { sequence: string; limitations: string[]; quality: string; missing: { sequence: string }[] };
     findings: { picture?: boolean; lesions: Lesion[]; rejected: number; edema_ml: number; imaging_signs?: { key: string; label: string; ai: SignState | null; measure: string | null; clinician: boolean | null; changed: boolean }[]; models: { name: string; version: string }[] };
   };
 };

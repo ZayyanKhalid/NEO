@@ -8,7 +8,7 @@ concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   backend:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { suite: [imaging, security, workflow, models] } }
+    strategy: { fail-fast: false, matrix: { suite: [imaging, security, findings, workflow, models, connect] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
