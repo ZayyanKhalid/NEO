@@ -4,7 +4,8 @@ import { FileUp } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
-import { Badge, Button, ErrorText, Field, input, LinkButton, Notice, PageHead, Panel, Status } from "@/components/ui";
+import { Machine, type Simulator } from "@/components/machine";
+import { Badge, Button, ErrorText, Field, input, LinkButton, Notice, PageHead, Panel, Status, Tabs } from "@/components/ui";
 import { api, ApiError, raw } from "@/lib/api";
 import { useAction, useApi } from "@/lib/hooks";
 import type { CaseFull, CaseRow, Job, Page, Study } from "@/lib/types";
@@ -15,8 +16,17 @@ const size = (n: number) => (n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.ce
 /** File names can hold patient names, so only the kind of MRI series is sent. */
 const seriesHint = (n: string) => (/flair|t2f/i.test(n) ? "FLAIR" : /t1.?(ce|gd|c(?![a-z])|post)|post.?t1/i.test(n) ? "T1 CE" : /swi/i.test(n) ? "SWI" : /adc/i.test(n) ? "ADC" : /dwi/i.test(n) ? "DWI" : /t2/i.test(n) ? "T2" : /t1/i.test(n) ? "T1" : "file");
 
-export function UploadForm() {
-  const pre = useSearchParams().get("case") ?? "";
+/** Two ways in: files from this computer, or a scan that a (simulated) MRI machine sends. */
+export function UploadPage() {
+  const q = useSearchParams(), pre = q.get("case") ?? "";
+  const { data: sim } = useApi<Simulator>("/simulator");
+  const [from, setFrom] = useState<"files" | "machine">(q.get("from") === "machine" ? "machine" : "files");
+  const tabs = sim?.available && <Tabs label="Where the scan comes from" value={from} onChange={setFrom} items={[{ id: "files", label: "Upload files" }, { id: "machine", label: "MRI machine (simulated)" }]} />;
+  if (from === "machine" && sim?.available) return <div className="max-w-3xl"><PageHead title="Upload scan" sub="Let the scan come straight from the MRI machine. NEO receives it and starts by itself." />{tabs}<Machine sim={sim} preset={pre} /></div>;
+  return <UploadForm pre={pre} tabs={tabs} />;
+}
+
+function UploadForm({ pre, tabs }: { pre: string; tabs: React.ReactNode }) {
   const router = useRouter();
   const [caseId, setCaseId] = useState(pre);
   const { data: cases } = useApi<Page<CaseRow>>("/cases?size=100");
@@ -83,6 +93,7 @@ export function UploadForm() {
   return (
     <div className="max-w-3xl">
       <PageHead title="Upload scan" sub="For the best result, upload a full MRI: DICOM files, a ZIP of them, or NIfTI, with T1, T1 after contrast, T2 and FLAIR. A single PNG or JPEG picture also works, but its AI is experimental: it often marks healthy pictures and cannot give a size." />
+      {tabs}
       <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); send(Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>); }}>
         <Field label="Case">{(id) => <select id={id} required disabled={working || phase === "paused"} className={input} value={caseId} onChange={(e) => setCaseId(e.target.value)}><option value="">Choose a case</option>{cases?.items.map((x) => <option key={x.id} value={x.id}>{x.pseudonym}</option>)}{pre && !cases?.items.some((x) => x.id === pre) && c && <option value={pre}>{c.pseudonym}</option>}</select>}</Field>
         {c && !consented && <Notice tone="warn" title="Consent is needed"><p>Has the patient or their representative agreed to AI-assisted analysis?</p><Button small className="mt-2" busy={act.busy} onClick={() => act.run(async () => { await api(`/cases/${caseId}/consents`, "POST", { scope: "clinical_ai", granted: true, note: "Recorded at upload" }); reload(); })}>Yes, record consent</Button></Notice>}

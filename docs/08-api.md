@@ -11,6 +11,7 @@ The live reference is at `/api/docs` on a running server, and the schema is at `
 | Sign-in | `/auth/login`, `refresh`, `logout`, `me`, `register`, `verify-email`, `forgot-password`, `reset-password`, `mfa/setup`, `mfa/enable` |
 | Cases | `/dashboard`, `/cases`, `/cases/{id}`, `…/history`, `…/consents`, `…/timeline`, `…/compare`, `/notifications/{id}/done`, `/education/{id}/release` |
 | Imaging | `/uploads`, `/uploads/{id}/{file}/{part}`, `…/complete`, `/studies/{id}`, `…/volume`, `…/mask`, `…/overlay/{kind}`, `…/segmentation`, `…/annotations`, `…/mesh`, `…/seg.nii.gz` |
+| Simulated MRI machine | `/simulator`, `/simulator/send`. Off in production |
 | Workflow | `/agents`, `/jobs`, `/jobs/{id}`, `…/events`, `…/review` (early stops), `…/correct` (the doctor's changes), `…/support`, `/treatment/{id}` |
 | Reports | `/reports`, `/reports/{id}`, `…/decision`, `…/pdf`, `…/share`, `/shared-reports` |
 | Feedback | `/feedback`, `/feedback/export` (ZIP for training), `/reports/{id}/feedback` |

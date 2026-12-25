@@ -25,7 +25,7 @@ Open http://localhost:3000. The fictional accounts are in `demo/accounts.json`.
 
 **Upload a scan.** Choose the case, confirm consent, then drop in DICOM files, a ZIP, NIfTI, PNG or JPEG. **Only a PNG or JPEG?** The AI outlines the tumour and gives its share of the head in the picture, but no size. Upload one picture at a time, without names or text on it. If the connection drops, choose **Resume upload**. The next page lists what was removed and rates the scan. Automatic marking needs a 3D MRI with T1 after contrast or FLAIR. It is best with all four series: T1, T1 after contrast, T2 and FLAIR. You can select several NIfTI files at once if their names say which series they are, for example `t1ce` or `flair`.
 
-**Scans that arrive by themselves.** A listed MRI machine can send a scan straight to NEO. The patient ID typed at the machine must be the case code, and the case needs consent. The analysis then starts without anyone, and **Reminders and alerts** on the dashboard says so, or says why a scan was not kept.
+**Scans that arrive by themselves.** A listed MRI machine can send a scan straight to NEO. The patient ID typed at the machine must be the case code, and the case needs consent. The analysis then starts without anyone, and **Reminders and alerts** on the dashboard says so, or says why a scan was not kept. To try it, choose **MRI machine (simulated)** on the **Upload scan** page. It sends public sample scans, and only to fictional cases.
 
 **Follow the analysis.** The **Workflow** tab shows the eight steps as they run and what the coordinator decided. If it stops early, it says why. Give a reason to go on, or stop.
 

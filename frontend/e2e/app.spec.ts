@@ -1,8 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { promisify } from "node:util";
 
 const slow = process.env.CI ? 4 : 1; // GitHub's computers have no graphics chip
 
@@ -93,12 +91,19 @@ test("one review: upload to approved report, then the next scan is compared", as
 
 test("a scan sent by a machine starts by itself, and the doctor's feedback is kept", async ({ page }) => {
   await login(page, "doctor");
-  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
-  const { stdout } = await promisify(execFile)(process.env.PYTHON ?? (process.env.CI ? "python" : "../.venv/bin/python"), ["../demo/mri_machine.py", "--port", "11113"]);
-  expect(stdout).toContain("620 images sent");
-  // nobody touches the page: the dashboard shows the scan, then the finished draft
-  await expect(page.getByText("DEMO-MRI: a new scan arrived from SIMULATED-MRI. NEO has started the analysis.")).toBeVisible({ timeout: 60_000 * slow });
-  const waiting = page.getByRole("listitem").filter({ hasText: "DEMO-MRI" }).filter({ hasText: "Ready for your review" });
+  await page.goto("/upload");
+  await page.getByRole("tab", { name: "MRI machine (simulated)" }).click();
+  const machine = page.getByRole("region", { name: "Simulated MRI machine" });
+  await clean(page, "machine");
+  await machine.getByLabel("Case ID").fill("e2e-mri");
+  await machine.getByLabel(/has agreed/).check();
+  await machine.getByRole("button", { name: "Send to NEO" }).click();
+  await expect(machine.getByText("620 images sent")).toBeVisible({ timeout: 60_000 * slow });
+  await expect(machine.getByText("The agents started by themselves")).toBeVisible({ timeout: 60_000 * slow });
+  await clean(page, "machine after sending");
+  await page.getByRole("link", { name: "Dashboard" }).click();
+  // nobody touches the page: the dashboard shows the finished draft by itself
+  const waiting = page.getByRole("listitem").filter({ hasText: "E2E-MRI" }).filter({ hasText: "Ready for your review" });
   await waiting.getByRole("link", { name: "Open" }).click({ timeout: 110_000 * slow });
   await expect(page.getByText("Sent by a simulated MRI machine")).toBeVisible();
   const decision = page.getByRole("region", { name: "Your decision" });
@@ -112,8 +117,11 @@ test("a scan sent by a machine starts by itself, and the doctor's feedback is ke
   await page.getByRole("link", { name: "Open the report" }).click({ timeout: 60_000 * slow });
   await expect(page.getByText("Started automatically when the scan arrived")).toBeVisible();
   await expect(page.getByText(/overlap by 100%/)).toBeVisible();
+  await page.getByRole("main").getByRole("link", { name: "E2E-MRI" }).click();
+  await page.getByRole("tab", { name: "Consent" }).click();
+  await page.getByRole("listitem").filter({ hasText: "Research and training the AI" }).getByRole("button", { name: "Record consent" }).click();
   await page.getByRole("link", { name: "AI feedback" }).click();
-  const row = page.getByRole("row").filter({ hasText: "DEMO-MRI" });
+  const row = page.getByRole("row").filter({ hasText: "E2E-MRI" });
   await expect(row.getByText("Ready", { exact: true })).toBeVisible();
   await clean(page, "feedback");
   const file = page.waitForEvent("download");

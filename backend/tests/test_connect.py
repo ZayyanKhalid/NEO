@@ -1,15 +1,18 @@
 """Scans that arrive from a (simulated) MRI machine, and the doctor's feedback on the outline."""
+import base64
 import gzip
 import io
 import json
 import socket
+import subprocess
+import sys
 import time
 import zipfile
 
 import nibabel as nib
 import numpy as np
 import pytest
-from conftest import analyse, approve, correct, drain, new_case, nii, upload
+from conftest import ROOT, analyse, approve, correct, drain, new_case, nii, upload
 from pynetdicom import AE
 from pynetdicom.sop_class import MRImageStorage
 from sqlalchemy import select
@@ -154,6 +157,53 @@ def test_receiving_is_off_by_default_and_a_taken_port_is_survived(monkeypatch, a
         assert receiver.start() is None  # no machine is listed
         monkeypatch.setattr(settings(), "dicom_senders", {MACHINE: "Hospital A"})
         assert receiver.start() is None and not receiver.running()
+
+
+# --- the machine on the Upload page -------------------------------------------
+def wait_for(api, *states):
+    end = time.monotonic() + 90
+    while time.monotonic() < end:
+        run = api("GET", "/simulator")["run"]
+        if run["state"] in states:
+            return run
+        time.sleep(.3)
+    raise AssertionError(run)
+
+
+def test_the_upload_page_machine_sends_over_the_real_connection(doc, admin, stub_models, inbox):
+    s = doc("GET", "/simulator")
+    assert s["available"] and len(s["scans"]) == 3
+    new = {"new_case": {"pseudonym": "SIM-001", "age": 50}, "scan": "demo-a"}
+    doc("POST", "/simulator/send", 409, json={**new, "consent_confirmed": False})
+    assert not any(c["pseudonym"] == "SIM-001" for c in doc("GET", "/simulator")["cases"])  # nothing was made without consent
+    doc("POST", "/simulator/send", 422, json={"consent_confirmed": True})
+    run = doc("POST", "/simulator/send", 202, json={**new, "consent_confirmed": True})
+    doc("POST", "/simulator/send", 409, json={"case_id": run["case_id"], "consent_confirmed": True})  # one at a time
+    run = wait_for(doc, "started", "failed")
+    assert (run["state"], run["sent"], run["total"], run["error"]) == ("started", 620, 620, None) and [x["n"] for x in run["series"]] == [155] * 4
+    c = doc("GET", f"/cases/{run['case_id']}")
+    assert c["is_demo"] and c["studies"][0]["provenance"] == "simulated_mri" and {x["sequence"] for x in c["studies"][0]["series"]} == {"T1CE", "FLAIR", "T1", "T2"}
+    doc("POST", "/simulator/send", 409, json={**new, "consent_confirmed": True})  # the code is taken
+    admin("GET", "/simulator", 403)
+    with Session() as db:  # not analysed here: the stand-in networks have another size
+        db.get(m.Job, run["job_id"]).status = "stopped"
+        db.commit()
+
+
+def test_the_machine_never_reaches_real_cases_or_production(doc, other, inbox, monkeypatch):
+    real = new_case(doc)
+    assert "fictional" in doc("POST", "/simulator/send", 409, json={"case_id": real, "consent_confirmed": True})["error"]["message"]
+    assert all(c["id"] != real for c in doc("GET", "/simulator")["cases"])
+    assert not other("GET", "/simulator")["available"]  # the machine belongs to the first hospital
+    monkeypatch.setattr(settings(), "master_key", base64.b64encode(settings().key).decode())
+    monkeypatch.setattr(settings(), "env", "production")
+    assert not doc("GET", "/simulator")["available"]
+    doc("POST", "/simulator/send", 409, json={"new_case": {"pseudonym": "SIM-002"}, "consent_confirmed": True})
+
+
+def test_the_terminal_machine_says_why_it_failed(inbox):
+    out = subprocess.run([sys.executable, str(ROOT / "demo/mri_machine.py"), "NOT-A-CASE", "--port", str(settings().dicom_port)], capture_output=True, text=True, timeout=60)
+    assert out.returncode == 1 and "Connected to NEO" in out.stdout and "NEO refused the scan" in out.stdout
 
 
 # --- feedback ---------------------------------------------------------------

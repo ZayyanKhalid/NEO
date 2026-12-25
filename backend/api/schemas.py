@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
 
 class In(BaseModel):
@@ -107,6 +107,19 @@ class UploadIn(In):
         if v > date.today():
             raise ValueError("The study date cannot be in the future.")
         return v
+
+
+class SimulatorIn(In):
+    case_id: str | None = Field(None, max_length=32)
+    new_case: CaseIn | None = None
+    scan: Literal["demo-a", "demo-b", "demo-c"] = "demo-b"
+    consent_confirmed: bool
+
+    @model_validator(mode="after")
+    def one_case(self):
+        if (self.case_id is None) == (self.new_case is None):
+            raise ValueError("Choose a case or enter a new one.")
+        return self
 
 
 class JobIn(In):

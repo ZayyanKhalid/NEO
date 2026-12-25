@@ -11,7 +11,7 @@ Tested on 24 to 26 December 2026, on one Apple M4 laptop (16 GB, macOS, Python 3
 | Five findings | 13 passed |
 | Coordinator, agents, guidance and reports | 64 passed |
 | Trained networks | 26 passed |
-| Receiving scans and doctor feedback | 10 passed |
+| Receiving scans, the simulated machine and doctor feedback | 13 passed |
 | Browser tests on the production build | 10 passed |
 | Python and TypeScript linting, type check, production build | Clean |
 | `npm audit`, production packages | 0 known vulnerabilities |

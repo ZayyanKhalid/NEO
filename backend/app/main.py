@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import inspect
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from api import admin, auth, cases, feedback, jobs, reports, studies
+from api import admin, auth, cases, feedback, jobs, reports, simulator, studies
 from app import receiver, worker
 from app.config import settings
 from app.db import engine as db_engine
@@ -74,7 +74,7 @@ async def bad_input(_: Request, e: RequestValidationError):
     return JSONResponse({"error": {"message": "Check the highlighted fields.", "fields": [{"field": ".".join(str(x) for x in i["loc"][1:]), "message": i["msg"].removeprefix("Value error, ")} for i in e.errors()]}}, 422)
 
 
-for m in (auth, cases, studies, jobs, reports, feedback, admin):
+for m in (auth, cases, studies, jobs, reports, feedback, simulator, admin):
     app.include_router(m.r, prefix="/api")
 
 

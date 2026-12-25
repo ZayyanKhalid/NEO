@@ -97,13 +97,7 @@ scripts/run-backend.sh
 scripts/run-frontend.sh
 ```
 
-To watch a scan arrive by itself, sign in, then run the simulated MRI machine in a third terminal.
-
-```bash
-scripts/run-mri-machine.sh
-```
-
-Sign in with a demo account from [`demo/accounts.json`](demo/accounts.json) and follow the [demo script](docs/13-demo-script.md). To add the local language model, see [Deployment](docs/10-deployment.md).
+Sign in with a demo account from [`demo/accounts.json`](demo/accounts.json) and follow the [demo script](docs/13-demo-script.md). To watch a scan arrive by itself, open **Upload scan** and choose **MRI machine (simulated)**. To add the local language model, see [Deployment](docs/10-deployment.md).
 
 ## What's next
 
